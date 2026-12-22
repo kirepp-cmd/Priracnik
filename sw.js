@@ -2,9 +2,11 @@
    Service Worker — 100% Offline Cache-First Strategy
    ========================================================================== */
 
-const APP_CACHE_VERSION = 'v2026-30';
-const APP_BUILD_DATE = '14-Dec-2026';
+const APP_CACHE_VERSION = 'v2026-44';
+const APP_BUILD_DATE = '22-Dec-2026';
 const CACHE_NAME = `potsetnik-mvr-${APP_CACHE_VERSION}`;
+const PDF_CACHE_NAME = 'potsetnik-mvr-pdfs-v2';
+const SIGN_IMG_CACHE = 'potsetnik-mvr-znaci-img-v4';
 const ASSETS = [
   './',
   './index.html',
@@ -15,6 +17,10 @@ const ASSETS = [
   './data/advanced-db.js',
   './data/guides-db.js',
   './data/laws-db.js',
+  './data/pravilnici-db.js',
+  './data/znaci-db.js',
+  './vendor/pdfjs/pdf.min.js',
+  './vendor/pdfjs/pdf.worker.min.js',
   './icons/favicon-64.png',
   './icons/favicon-32.png',
   './icons/icon-192.png',
@@ -23,10 +29,37 @@ const ASSETS = [
   './icons/apple-touch-icon.png'
 ];
 
+const PDF_ASSETS = [
+  './pravilnici/1.%D0%9F%D0%A0%D0%90%D0%92%D0%98%D0%9B%D0%9D%D0%98%D0%9A%20%D0%97%D0%90%20%D0%97%D0%90%D0%94%D0%9E%D0%9B%D0%96%D0%98%D0%A2%D0%95%D0%9B%D0%9D%D0%90%20%D0%9E%D0%9F%D0%A0%D0%95%D0%9C%D0%90%20%D0%9D%D0%90%20%D0%92%D0%9E%D0%97%D0%98%D0%9B%D0%9E%D0%A2%D0%9E%2C%20%D0%92%D0%95%D0%9B%D0%9E%D0%A1%D0%98%D0%9F%D0%95%D0%94%D0%9E%D0%A2%20%D0%98%20%D0%97%D0%90%D0%9F%D0%A0%D0%95%D0%96%D0%9D%D0%9E%D0%A2%D0%9E%20%D0%92%D0%9E%D0%97%D0%98%D0%9B%D0%9E.pdf',
+  './pravilnici/2.%D0%A2%D0%B5%D1%85%D0%BD%D0%B8%D1%87%D0%BA%D0%B8%20%D0%B1%D0%B0%D1%80%D0%B0%D1%9A%D0%B0%20%D0%BD%D0%B0%20%D1%81%D0%B8%D1%81%D1%82%D0%B5%D0%BC%D0%B8%D1%82%D0%B5%2C%20%D0%B2%D0%BA%D1%83%D0%BF%D0%BD%D0%B8%20%D0%BC%D0%B0%D1%81%D0%B8%2C%20%D0%BE%D1%81%D0%BD%D0%BE%20%D0%BE%D0%BF%D1%82%D0%BE%D0%B2%D0%B0%D1%80%D1%83%D0%B2%D0%B0%D1%9A%D0%B5.pdf',
+  './pravilnici/3.%D0%9F%D1%80%D0%B0%D0%B2%D0%B8%D0%BB%D0%BD%D0%B8%D0%BA%20%D0%B7%D0%B0%20%D1%81%D0%BE%D0%BE%D0%B1%D1%80%D0%B0%D1%9C%D0%B0%D1%98%D0%BD%D0%B8%D1%82%D0%B5%20%D0%B7%D0%BD%D0%B0%D1%86%D0%B8%2C%20%D0%BE%D0%BF%D1%80%D0%B5%D0%BC%D0%B0%20%D0%B8%20%D1%81%D0%B8%D0%B3%D0%BD%D0%B0%D0%BB%D0%B8%D0%B7%D0%B0%D1%86%D0%B8%D1%98%D0%B0%20%D0%BD%D0%B0%20%D0%BF%D0%B0%D1%82%D0%BE%D1%82.pdf',
+  './pravilnici/4.%D0%9F%D0%A0%D0%90%D0%92%D0%98%D0%9B%D0%9D%D0%98%D0%9A%20%D0%97%D0%90%20%D0%9D%D0%90%D0%A7%D0%98%D0%9D%D0%9E%D0%A2%20%D0%9D%D0%90%20%D0%92%D0%A0%D0%A8%D0%95%D0%8A%D0%95%20%D0%9D%D0%90%20%D0%9F%D0%9E%D0%9B%D0%98%D0%A6%D0%98%D0%A1%D0%9A%D0%98%D0%A2%D0%95%20%D0%A0%D0%90%D0%91%D0%9E%D0%A2%D0%98.pdf',
+  './pravilnici/5.%D0%A3%D0%BB%D0%BE%D0%B3%D0%B0%D1%82%D0%B0%20%D0%BD%D0%B0%20%D0%9F%D0%BE%D0%BB%D0%B8%D1%86%D0%B8%D1%98%D0%B0%D1%82%D0%B0%20%D0%B7%D0%B0%20%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%20%D0%BD%D0%B0%20%D0%9B%D0%BE%D0%BA%D0%B0%D0%BB%D0%BD%D0%B8%20%D0%B8%D0%B7%D0%B1%D0%BE%D1%80%D0%B8%202025.pdf'
+];
+
+async function precachePdfsIfMissing() {
+  try {
+    const pdfCache = await caches.open(PDF_CACHE_NAME);
+    for (const url of PDF_ASSETS) {
+      const existing = await pdfCache.match(url, { ignoreSearch: true });
+      if (!existing) {
+        try {
+          const resp = await fetch(url);
+          const ct = (resp.headers.get('content-type') || '').toLowerCase();
+          if (resp && resp.ok && !ct.includes('text/html')) {
+            await pdfCache.put(url, resp);
+          }
+        } catch (e) {}
+      }
+    }
+  } catch (e) {}
+}
+
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(ASSETS))
+      .then(() => precachePdfsIfMissing())
       .then(() => self.skipWaiting())
   );
 });
@@ -35,7 +68,9 @@ self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys()
       .then((keys) => Promise.all(
-        keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k))
+        keys
+          .filter((k) => k !== CACHE_NAME && k !== PDF_CACHE_NAME && k !== SIGN_IMG_CACHE)
+          .map((k) => caches.delete(k))
       ))
       .then(() => self.clients.claim())
       .then(() => self.clients.matchAll({ type: 'window', includeUncontrolled: true }))
@@ -73,18 +108,26 @@ self.addEventListener('fetch', (event) => {
   }
   if (url.origin !== self.location.origin) return;
 
+  const isPdf = /\.pdf$/i.test(url.pathname);
+  const isSignImg = /\/znaci-img\/.+\.(jpg|jpeg|png|webp)$/i.test(url.pathname);
+  const targetCache = isPdf ? PDF_CACHE_NAME : (isSignImg ? SIGN_IMG_CACHE : CACHE_NAME);
+
   event.respondWith(
     caches.match(event.request, { ignoreSearch: true }).then((cached) => {
-      if (cached) return cached;
+      if (cached) {
+        const ct = (cached.headers.get('content-type') || '').toLowerCase();
+        if (!isPdf || !ct.includes('text/html')) return cached;
+      }
       return fetch(event.request)
         .then((response) => {
-          if (response && response.status === 200 && response.type === 'basic') {
+          const ct = (response && response.headers ? response.headers.get('content-type') || '' : '').toLowerCase();
+          if (response && response.status === 200 && response.type === 'basic' && (!isPdf || !ct.includes('text/html'))) {
             const copy = response.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(event.request, copy));
+            caches.open(targetCache).then((cache) => cache.put(event.request, copy));
           }
           return response;
         })
-        .catch(() => caches.match('./index.html'));
+        .catch(() => (isPdf ? new Response('PDF не е зачуван офлајн.', { status: 503 }) : caches.match('./index.html')));
     })
   );
 });

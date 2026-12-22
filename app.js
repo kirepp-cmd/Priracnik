@@ -9,6 +9,8 @@
   const DB = window.POTSETNIK_DB;
   const ADV = window.ADVANCED_DB;
   const GUIDES = window.GUIDES_DB;
+  const PRAVILNICI = window.PRAVILNICI_DB;
+  const ZNACI = window.ZNACI_DB;
   const LAWS = window.LAWS_DB;
 
   if (!DB || !LAWS) {
@@ -83,6 +85,7 @@
     currentDialogCopyText: '',
     currentDialogItemId: null,
     currentDialogSource: null, // 'potsetnik' | 'napreden' | null
+    dialogReturnTo: null,      // { page, scrollY } when opened from Action Control Plans
     catDialogMode: 'potsetnik' // 'potsetnik' | 'napreden'
   };
 
@@ -124,6 +127,7 @@
     izraziRendered: false,
     postapkaQuery: '',
     postapkaSectionId: '', // '' = all sections
+    activePlanId: '',      // '' = all 8 action plans
     postapkaRendered: false
   };
 
@@ -277,6 +281,8 @@
     pagePotsetnik: document.getElementById('pagePotsetnik'),
     pageAdvanced: document.getElementById('pageAdvanced'),
     pagePostapka: document.getElementById('pagePostapka'),
+    pagePravilnici: document.getElementById('pagePravilnici'),
+    pageZnaci: document.getElementById('pageZnaci'),
     pageAbout: document.getElementById('pageAbout'),
     bottomNav: document.getElementById('bottomNav'),
     homeStatTotal: document.getElementById('homeStatTotal'),
@@ -291,6 +297,9 @@
     homeAdvTagKz: document.getElementById('homeAdvTagKz'),
     homeIzraziCount: document.getElementById('homeIzraziCount'),
     homePostapkaCount: document.getElementById('homePostapkaCount'),
+    homePlanoviCount: document.getElementById('homePlanoviCount'),
+    homePravilniciCount: document.getElementById('homePravilniciCount'),
+    homeZnaciCount: document.getElementById('homeZnaciCount'),
     homeFavLabel: document.getElementById('homeFavLabel'),
     aboutVersion: document.getElementById('aboutVersion'),
     dbStatusEls: document.querySelectorAll('.js-db-status'),
@@ -307,6 +316,69 @@
     postapkaContainer: document.getElementById('postapkaContainer'),
     postapkaEmptyState: document.getElementById('postapkaEmptyState'),
     postapkaBtnReset: document.getElementById('postapkaBtnReset'),
+
+    // Pravilnici (In-App Offline PDF Reader)
+    pravilniciListView: document.getElementById('pravilniciListView'),
+    pravilniciReaderView: document.getElementById('pravilniciReaderView'),
+    pravilniciSubtitle: document.getElementById('pravilniciSubtitle'),
+    pravilniciSearchInput: document.getElementById('pravilniciSearchInput'),
+    pravilniciBtnClear: document.getElementById('pravilniciBtnClear'),
+    pravilniciContainer: document.getElementById('pravilniciContainer'),
+    pravilniciEmptyState: document.getElementById('pravilniciEmptyState'),
+    pravilniciBtnReset: document.getElementById('pravilniciBtnReset'),
+    pdfOfflineStatus: document.getElementById('pdfOfflineStatus'),
+    pdfOfflineSub: document.getElementById('pdfOfflineSub'),
+    btnPdfBackToList: document.getElementById('btnPdfBackToList'),
+    pdfReaderTitle: document.getElementById('pdfReaderTitle'),
+    pdfReaderMeta: document.getElementById('pdfReaderMeta'),
+    btnPdfZoomOut: document.getElementById('btnPdfZoomOut'),
+    btnPdfZoomReset: document.getElementById('btnPdfZoomReset'),
+    btnPdfZoomIn: document.getElementById('btnPdfZoomIn'),
+    btnPdfDownload: document.getElementById('btnPdfDownload'),
+    pdfDocSearchInput: document.getElementById('pdfDocSearchInput'),
+    pdfDocBtnClear: document.getElementById('pdfDocBtnClear'),
+    btnPdfFind: document.getElementById('btnPdfFind'),
+    pdfMatchBar: document.getElementById('pdfMatchBar'),
+    pdfMatchCount: document.getElementById('pdfMatchCount'),
+    btnPdfMatchPrev: document.getElementById('btnPdfMatchPrev'),
+    btnPdfMatchNext: document.getElementById('btnPdfMatchNext'),
+    btnPdfPrevPage: document.getElementById('btnPdfPrevPage'),
+    btnPdfNextPage: document.getElementById('btnPdfNextPage'),
+    pdfPageInput: document.getElementById('pdfPageInput'),
+    pdfTotalPages: document.getElementById('pdfTotalPages'),
+    pdfPageSlider: document.getElementById('pdfPageSlider'),
+    btnPdfNight: document.getElementById('btnPdfNight'),
+    btnPdfRotate: document.getElementById('btnPdfRotate'),
+    btnPdfBookmark: document.getElementById('btnPdfBookmark'),
+    btnPdfCopyPage: document.getElementById('btnPdfCopyPage'),
+    btnPdfFullscreen: document.getElementById('btnPdfFullscreen'),
+    btnPdfExitFullscreen: document.getElementById('btnPdfExitFullscreen'),
+    pdfBookmarksBar: document.getElementById('pdfBookmarksBar'),
+    pdfSnippetBox: document.getElementById('pdfSnippetBox'),
+    pdfLoading: document.getElementById('pdfLoading'),
+    pdfLoadingText: document.getElementById('pdfLoadingText'),
+    pdfCanvasScroll: document.getElementById('pdfCanvasScroll'),
+    pdfCanvas: document.getElementById('pdfCanvas'),
+
+    // Сообраќајни Знаци page & detail modal
+    znaciSubtitle: document.getElementById('znaciSubtitle'),
+    znaciSearchInput: document.getElementById('znaciSearchInput'),
+    znaciBtnClear: document.getElementById('znaciBtnClear'),
+    znaciChips: document.getElementById('znaciChips'),
+    znaciResultsCount: document.getElementById('znaciResultsCount'),
+    znaciViewSwitcher: document.getElementById('znaciViewSwitcher'),
+    znaciContainer: document.getElementById('znaciContainer'),
+    znaciEmptyState: document.getElementById('znaciEmptyState'),
+    znaciBtnReset: document.getElementById('znaciBtnReset'),
+    signDialog: document.getElementById('signDialog'),
+    signDialogCatPill: document.getElementById('signDialogCatPill'),
+    signDialogTitle: document.getElementById('signDialogTitle'),
+    signDialogBody: document.getElementById('signDialogBody'),
+    btnSignOpenPdfTop: document.getElementById('btnSignOpenPdfTop'),
+    signPdfPageTop: document.getElementById('signPdfPageTop'),
+    btnSignOpenPdf: document.getElementById('btnSignOpenPdf'),
+    signPdfPageBtn: document.getElementById('signPdfPageBtn'),
+    btnCopySign: document.getElementById('btnCopySign'),
 
     searchInput: document.getElementById('searchInput'),
     btnClearSearch: document.getElementById('btnClearSearch'),
@@ -564,6 +636,14 @@
     }
     dlg.addEventListener('close', () => {
       dlg.returnValue = '';
+      if (dlg === dom.lawDialog && state.dialogReturnTo) {
+        const ret = state.dialogReturnTo;
+        state.dialogReturnTo = null;
+        navigateToPage(ret.page, true);
+        requestAnimationFrame(() => {
+          window.scrollTo({ top: ret.scrollY || 0, behavior: 'auto' });
+        });
+      }
     });
   }
 
@@ -1353,7 +1433,8 @@
     if (!dom.postapkaChips || !GUIDES || !GUIDES.postapka) return;
     const sections = GUIDES.postapka.sections || [];
     const izraziCount = GUIDES.izrazi?.items?.length || 0;
-    const totalSections = sections.length + (izraziCount > 0 ? 1 : 0);
+    const planoviCount = GUIDES.planovi?.plans?.length || 0;
+    const totalSections = sections.length + (izraziCount > 0 ? 1 : 0) + (planoviCount > 0 ? 1 : 0);
 
     const chips = [
       `<button type="button" class="chip${!guideState.postapkaSectionId ? ' is-active' : ''}" data-postapka-sec="" aria-pressed="${!guideState.postapkaSectionId}">Сите (${totalSections})</button>`
@@ -1369,6 +1450,12 @@
       const active = guideState.postapkaSectionId === 'izrazi-section';
       chips.push(
         `<button type="button" class="chip${active ? ' is-active' : ''}" data-postapka-sec="izrazi-section" aria-pressed="${active}">Изрази (${izraziCount})</button>`
+      );
+    }
+    if (planoviCount > 0) {
+      const active = guideState.postapkaSectionId === 'planovi-section';
+      chips.push(
+        `<button type="button" class="chip${active ? ' is-active' : ''}" data-postapka-sec="planovi-section" aria-pressed="${active}">Планови (${planoviCount})</button>`
       );
     }
     dom.postapkaChips.innerHTML = chips.join('');
@@ -1424,6 +1511,7 @@
     guideState.postapkaRendered = true;
     const sections = GUIDES.postapka.sections || [];
     const allTerms = GUIDES.izrazi?.items || [];
+    const allPlans = GUIDES.planovi?.plans || [];
     const tokens = tokenizeGuideQuery(guideState.postapkaQuery);
 
     dom.postapkaBtnClear.hidden = !guideState.postapkaQuery;
@@ -1432,7 +1520,7 @@
     const htmlParts = [];
 
     // 1. Operational procedures sections (from Постапка.docx)
-    if (guideState.postapkaSectionId !== 'izrazi-section') {
+    if (guideState.postapkaSectionId !== 'izrazi-section' && guideState.postapkaSectionId !== 'planovi-section') {
       const filteredSections = sections.filter(sec => {
         if (guideState.postapkaSectionId && sec.id !== guideState.postapkaSectionId) return false;
         if (tokens.length === 0) return true;
@@ -1482,6 +1570,101 @@
               <span class="guide-sec-badge is-izrazi">${matchedTerms.length} изрази</span>
             </div>
             <div class="guide-terms-list">${termsHtml}</div>
+          </section>
+        `);
+      }
+    }
+
+    // 3. Action Control Plans (Планови по акциски контроли: План 1 – План 7)
+    if (allPlans.length > 0 && (!guideState.postapkaSectionId || guideState.postapkaSectionId === 'planovi-section')) {
+      const plansTitle = GUIDES.planovi.title || 'Планови по акциски контроли';
+      const secTitleBlob = expandSynonyms(toCanonicalCyrillic(plansTitle));
+      const secTitleMatches = tokens.length > 0 && tokens.every(t => secTitleBlob.includes(t));
+
+      const filteredPlans = [];
+      for (const plan of allPlans) {
+        if (guideState.activePlanId && plan.id !== guideState.activePlanId) continue;
+        const planHeadBlob = expandSynonyms(toCanonicalCyrillic(`${plan.code} ${plan.title}`));
+        const headMatches = tokens.length > 0 && tokens.every(t => planHeadBlob.includes(t));
+        const matchedItems = (tokens.length === 0 || secTitleMatches || headMatches)
+          ? plan.items
+          : plan.items.filter(it => {
+              const rowBlob = expandSynonyms(toCanonicalCyrillic(`${plan.code} ${plan.title} ${it.citation} ${it.articleKey} ${it.stav} ${it.text} ${it.fine} ${it.measure}`));
+              return tokens.every(t => rowBlob.includes(t));
+            });
+        if (matchedItems.length > 0) {
+          filteredPlans.push({ ...plan, items: matchedItems });
+        }
+      }
+
+      if (filteredPlans.length > 0) {
+        const subChipsHtml = [
+          `<button type="button" class="plan-subchip${!guideState.activePlanId ? ' is-active' : ''}" data-pick-plan="" aria-pressed="${!guideState.activePlanId}">Сите (${allPlans.length})</button>`,
+          ...allPlans.map(p => {
+            const active = guideState.activePlanId === p.id;
+            return `<button type="button" class="plan-subchip${active ? ' is-active' : ''}" data-pick-plan="${escapeHtml(p.id)}" aria-pressed="${active}">${escapeHtml(p.code)}</button>`;
+          })
+        ].join('');
+
+        const plansHtml = filteredPlans.map(plan => {
+          const rowsHtml = plan.items.map(it => {
+            const tagClass =
+              it.law === 'zbsp'
+                ? 'tag-zbsp'
+                : it.law === 'zv'
+                  ? 'tag-zv'
+                  : it.law === 'kz'
+                    ? 'tag-kz'
+                    : 'tag-zlk';
+            const measureHtml = it.measure
+              ? `<div class="plan-row-measure ${it.measureType === 'odzemanje' ? 'is-seizure' : 'is-ban'}">${it.measureType === 'odzemanje' ? '⛔' : '🚫'} ${highlightMatches(it.measure, tokens)}</div>`
+              : '';
+            const fineHtml = it.fine
+              ? `<span class="plan-row-fine">${escapeHtml(it.fine)}</span>`
+              : '';
+
+            return `
+              <button
+                type="button"
+                class="plan-row${it.measureType === 'zabrana' ? ' has-ban' : ''}${it.measureType === 'odzemanje' ? ' has-seizure' : ''}"
+                data-plan-law="${escapeHtml(it.law)}"
+                data-plan-art="${escapeHtml(it.articleKey)}"
+                data-plan-stav="${escapeHtml(it.stav || '')}"
+              >
+                <div class="plan-row-top">
+                  <span class="plan-row-citation ${tagClass}">${highlightMatches(it.citation, tokens)}</span>
+                  <span class="plan-row-right">
+                    ${fineHtml}
+                    <span class="plan-row-arrow" aria-hidden="true">→</span>
+                  </span>
+                </div>
+                <div class="plan-row-text">${highlightMatches(it.text, tokens)}</div>
+                ${measureHtml}
+              </button>
+            `;
+          }).join('');
+
+          return `
+            <article class="plan-card" id="${escapeHtml(plan.id)}">
+              <div class="plan-card-head">
+                <span class="plan-code-badge">${escapeHtml(plan.code)}</span>
+                <h3 class="plan-card-title">${highlightMatches(plan.title, tokens)}</h3>
+                <span class="plan-item-count">${plan.items.length}</span>
+              </div>
+              <div class="plan-rows-list">${rowsHtml}</div>
+            </article>
+          `;
+        }).join('');
+
+        htmlParts.push(`
+          <section class="guide-section-card is-planovi-section" id="planovi-section">
+            <div class="guide-sec-header">
+              <h2 class="guide-sec-title">${highlightMatches(plansTitle, tokens)}</h2>
+              <span class="guide-sec-badge is-planovi">${allPlans.length} планови</span>
+            </div>
+            <p class="plan-hint">Допрете на било кој член за директен преглед и подетално објаснување во Прирачникот.</p>
+            <div class="plan-subchips" role="toolbar" aria-label="Избери план">${subChipsHtml}</div>
+            <div class="plans-list">${plansHtml}</div>
           </section>
         `);
       }
@@ -1788,7 +1971,7 @@
     let html = `
       <div class="reminder-callout">
         <div class="reminder-callout-label">
-          <span>Напреден потсетник (${escapeHtml(item.lawLabel)})</span>
+          <span>Напреден прирачник (${escapeHtml(item.lawLabel)})</span>
           <span>${escapeHtml(item.category)}</span>
         </div>
         <p class="reminder-callout-text">${escapeHtml(summaryText)}</p>
@@ -1903,6 +2086,8 @@
     potsetnik: dom.pagePotsetnik,
     napreden: dom.pageAdvanced,
     postapka: dom.pagePostapka,
+    pravilnici: dom.pagePravilnici,
+    znaci: dom.pageZnaci,
     zanas: dom.pageAbout
   };
 
@@ -1957,6 +2142,12 @@
     if (target === 'postapka' && !guideState.postapkaRendered) {
       renderPostapka();
     }
+    if (target === 'pravilnici') {
+      ensurePravilniciInit();
+    }
+    if (target === 'znaci' && !znaciState.rendered) {
+      renderZnaci();
+    }
 
     updateHomeFavLabel();
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -1966,7 +2157,7 @@
   function resolveInitialPage() {
     const h = (location.hash || '').replace(/^#/, '').toLowerCase();
     if (h === 'izrazi') return 'postapka';
-    if (h === 'potsetnik' || h === 'napreden' || h === 'postapka' || h === 'zanas' || h === 'home') {
+    if (h === 'potsetnik' || h === 'napreden' || h === 'postapka' || h === 'pravilnici' || h === 'znaci' || h === 'zanas' || h === 'home') {
       return h;
     }
     return 'home';
@@ -2019,10 +2210,22 @@
     if (GUIDES) {
       const izraziCount = GUIDES.izrazi?.items?.length || 0;
       const postapkaCount = GUIDES.postapka?.sections?.length || 0;
-      const totalParts = postapkaCount + (izraziCount > 0 ? 1 : 0);
+      const planoviCount = GUIDES.planovi?.plans?.length || 0;
+      const totalParts = postapkaCount + (izraziCount > 0 ? 1 : 0) + (planoviCount > 0 ? 1 : 0);
       if (dom.homeIzraziCount) dom.homeIzraziCount.textContent = izraziCount;
       if (dom.homePostapkaCount) dom.homePostapkaCount.textContent = postapkaCount;
+      if (dom.homePlanoviCount) dom.homePlanoviCount.textContent = planoviCount;
       if (dom.postapkaSubtitle) dom.postapkaSubtitle.textContent = `Прирачник • ${totalParts} целини`;
+    }
+
+    if (PRAVILNICI && PRAVILNICI.items) {
+      if (dom.homePravilniciCount) dom.homePravilniciCount.textContent = PRAVILNICI.items.length;
+      if (dom.pravilniciSubtitle) dom.pravilniciSubtitle.textContent = `${PRAVILNICI.items.length} PDF документи • Локално читање`;
+    }
+
+    if (ZNACI && ZNACI.items) {
+      if (dom.homeZnaciCount) dom.homeZnaciCount.textContent = ZNACI.items.length;
+      if (dom.znaciSubtitle) dom.znaciSubtitle.textContent = `${ZNACI.items.length} знаци • ${ZNACI.categories.length} категории • PDF Правилник`;
     }
 
     if (dom.aboutVersion) {
@@ -2033,7 +2236,7 @@
     dom.infoStatsGrid.innerHTML = `
       <div class="stat-tile">
         <div class="stat-val">${DB.stats.total}</div>
-        <div class="stat-lbl">Одредби во потсетник</div>
+        <div class="stat-lbl">Одредби во прирачник</div>
       </div>
       <div class="stat-tile">
         <div class="stat-val">${totalCsvArticles}</div>
@@ -2089,7 +2292,7 @@
     } catch {}
   }
 
-  let swVersionInfo = { version: 'v2026-30', buildDate: '14-Dec-2026' };
+  let swVersionInfo = { version: 'v2026-44', buildDate: '22-Dec-2026' };
 
   function renderAboutVersion() {
     if (!dom.aboutVersion) return;
@@ -2303,6 +2506,7 @@
 
     const card = target.closest('[data-open-id]');
     if (card) {
+      state.dialogReturnTo = null;
       const item = indexedItems.find(i => i.id === card.dataset.openId);
       if (item) renderReminderInModal(item, false);
     }
@@ -2440,6 +2644,7 @@
 
       const card = target.closest('[data-adv-open-id]');
       if (card) {
+        state.dialogReturnTo = null;
         const item = indexedAdvItems.find(i => i.id === card.dataset.advOpenId);
         if (item) renderAdvancedInModal(item, false);
       }
@@ -2636,9 +2841,1269 @@
     dom.postapkaBtnReset.addEventListener('click', () => {
       guideState.postapkaQuery = '';
       guideState.postapkaSectionId = '';
+      guideState.activePlanId = '';
       dom.postapkaSearchInput.value = '';
       renderPostapka();
     });
+
+    function openPlanArticleInPriracnik(law, articleKey, stav) {
+      const returnScrollY = window.scrollY || 0;
+      const stavTokens = (s) => String(s || '').split(/[\/,\s]+/).map(x => x.trim()).filter(Boolean);
+      const wantStav = String(stav || '').trim();
+
+      // 1. Try exact law + article + stav in curated Прирачник
+      let matched = null;
+      if (wantStav) {
+        matched = indexedItems.find(
+          i => i.law === law && i.articleKey === articleKey && stavTokens(i.stav).includes(wantStav)
+        );
+      }
+      // 2. Fallback to any item with same law + articleKey in Прирачник
+      if (!matched) {
+        matched = indexedItems.find(i => i.law === law && i.articleKey === articleKey);
+      }
+
+      if (matched) {
+        state.query = '';
+        dom.searchInput.value = '';
+        state.lawFilter = (law === 'zlk' || law === 'zppjrm') ? 'zlk_jrm' : law;
+        state.categoryKey = '';
+        state.measureFilter = '';
+        state.onlyFavs = false;
+        syncLawTabsDom();
+        renderList();
+        state.dialogReturnTo = { page: 'postapka', scrollY: returnScrollY };
+        navigateToPage('potsetnik', true);
+        renderReminderInModal(matched, false);
+        return;
+      }
+
+      // 3. Fallback to Напреден прирачник (1,210 full statutory articles)
+      const advMatch = indexedAdvItems.find(i => i.law === law && i.articleKey === articleKey);
+      if (advMatch) {
+        advState.query = '';
+        if (dom.advSearchInput) dom.advSearchInput.value = '';
+        advState.lawFilter = (law === 'zlk' || law === 'zppjrm') ? 'zlk_jrm' : law;
+        advState.categoryKey = '';
+        advState.onlyFines = false;
+        advState.onlyBan = false;
+        advState.onlyFavs = false;
+        if (dom.advLawTabs) {
+          for (const tab of dom.advLawTabs.querySelectorAll('.law-tab')) {
+            const active = tab.dataset.law === advState.lawFilter;
+            tab.classList.toggle('is-active', active);
+            tab.setAttribute('aria-pressed', String(active));
+          }
+        }
+        renderAdvList();
+        state.dialogReturnTo = { page: 'postapka', scrollY: returnScrollY };
+        navigateToPage('napreden', true);
+        renderAdvancedInModal(advMatch, false);
+        return;
+      }
+
+      showToast('Членот не е пронајден во базата');
+    }
+
+    dom.postapkaContainer.addEventListener('click', (e) => {
+      const subBtn = e.target.closest('[data-pick-plan]');
+      if (subBtn) {
+        guideState.activePlanId = subBtn.dataset.pickPlan;
+        renderPostapka();
+        return;
+      }
+
+      const planRow = e.target.closest('[data-plan-law]');
+      if (planRow) {
+        openPlanArticleInPriracnik(
+          planRow.dataset.planLaw,
+          planRow.dataset.planArt,
+          planRow.dataset.planStav
+        );
+      }
+    });
+  }
+
+  // ------------------------------------------------------------------------
+  // 13c. Правилници — In-Window Offline Mobile PDF Reader & Full-Text Search
+  // ------------------------------------------------------------------------
+  const PDF_CACHE_NAME = 'potsetnik-mvr-pdfs-v2';
+  const PDF_IDB_NAME = 'PriracnikPdfStore';
+  const PDF_IDB_STORE = 'pdfs';
+  const STORAGE_PDF_NIGHT = 'potsetnik_pdf_night_v1';
+  const STORAGE_PDF_LAST_PAGES = 'potsetnik_pdf_last_pages_v1';
+  const STORAGE_PDF_BOOKMARKS = 'potsetnik_pdf_bookmarks_v1';
+  const PDF_ZOOM_STEPS = [0.5, 0.75, 1.0, 1.25, 1.5, 2.0, 2.5, 3.0];
+
+  function loadJsonObj(key) {
+    try {
+      const raw = localStorage.getItem(key);
+      const parsed = raw ? JSON.parse(raw) : {};
+      return parsed && typeof parsed === 'object' ? parsed : {};
+    } catch {
+      return {};
+    }
+  }
+
+  function saveJsonObj(key, obj) {
+    try {
+      localStorage.setItem(key, JSON.stringify(obj));
+    } catch {}
+  }
+
+  const pdfState = {
+    initialized: false,
+    autoCacheStarted: false,
+    listQuery: '',
+    cachedUrls: new Set(),
+    activeDocMeta: null,
+    pdfDoc: null,
+    pageNum: 1,
+    totalPages: 0,
+    zoomIdx: 2,             // index 2 => 1.0 (100% Fit Width)
+    zoomScale: 1.0,         // exact scale (supports pinch-to-zoom smoothly)
+    rotation: 0,            // 0 | 90 | 180 | 270
+    nightMode: (() => {
+      try { return localStorage.getItem(STORAGE_PDF_NIGHT) === '1'; } catch { return false; }
+    })(),
+    fullscreen: false,
+    lastPages: loadJsonObj(STORAGE_PDF_LAST_PAGES),
+    bookmarks: loadJsonObj(STORAGE_PDF_BOOKMARKS), // { docId: [pageNum, ...] }
+    renderTask: null,
+    pageTexts: new Map(),   // pageNum -> { raw, canon }
+    matches: [],            // [{ pageNum, snippetHtml }]
+    matchIdx: -1,
+    searchToken: 0,
+    isCachingAll: false,
+    returnTo: null          // { page: 'znaci', scrollY } when jumped from a Traffic Sign
+  };
+
+  if (window.pdfjsLib && window.pdfjsLib.GlobalWorkerOptions) {
+    window.pdfjsLib.GlobalWorkerOptions.workerSrc = 'vendor/pdfjs/pdf.worker.min.js';
+  }
+
+  function isValidPdfBytes(u8) {
+    if (!u8 || u8.length < 8) return false;
+    const limit = Math.min(u8.length - 4, 1024);
+    for (let i = 0; i < limit; i++) {
+      if (u8[i] === 0x25 && u8[i + 1] === 0x50 && u8[i + 2] === 0x44 && u8[i + 3] === 0x46 && u8[i + 4] === 0x2d) {
+        return true; // %PDF-
+      }
+    }
+    return false;
+  }
+
+  let pdfIdbPromise = null;
+  function openPdfIdb() {
+    if (pdfIdbPromise) return pdfIdbPromise;
+    pdfIdbPromise = new Promise((resolve) => {
+      if (!('indexedDB' in window)) { resolve(null); return; }
+      try {
+        const req = indexedDB.open(PDF_IDB_NAME, 1);
+        req.onupgradeneeded = (e) => {
+          const db = e.target.result;
+          if (!db.objectStoreNames.contains(PDF_IDB_STORE)) {
+            db.createObjectStore(PDF_IDB_STORE);
+          }
+        };
+        req.onsuccess = (e) => resolve(e.target.result);
+        req.onerror = () => resolve(null);
+      } catch {
+        resolve(null);
+      }
+    });
+    return pdfIdbPromise;
+  }
+
+  async function idbGetPdf(key) {
+    const db = await openPdfIdb();
+    if (!db) return null;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(PDF_IDB_STORE, 'readonly');
+        const req = tx.objectStore(PDF_IDB_STORE).get(key);
+        req.onsuccess = () => resolve(req.result || null);
+        req.onerror = () => resolve(null);
+      } catch {
+        resolve(null);
+      }
+    });
+  }
+
+  async function idbPutPdf(key, arrayBuffer) {
+    const db = await openPdfIdb();
+    if (!db) return;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(PDF_IDB_STORE, 'readwrite');
+        tx.objectStore(PDF_IDB_STORE).put(arrayBuffer, key);
+        tx.oncomplete = () => resolve();
+        tx.onerror = () => resolve();
+      } catch {
+        resolve();
+      }
+    });
+  }
+
+  async function idbHasPdf(key) {
+    const db = await openPdfIdb();
+    if (!db) return false;
+    return new Promise((resolve) => {
+      try {
+        const tx = db.transaction(PDF_IDB_STORE, 'readonly');
+        const req = tx.objectStore(PDF_IDB_STORE).getKey(key);
+        req.onsuccess = () => resolve(Boolean(req.result));
+        req.onerror = () => resolve(false);
+      } catch {
+        resolve(false);
+      }
+    });
+  }
+
+  function resolvePdfFullUrl(relUrl) {
+    try {
+      return new URL(relUrl, location.href).href;
+    } catch {
+      return relUrl;
+    }
+  }
+
+  async function refreshPdfCacheStatus() {
+    const items = (PRAVILNICI && PRAVILNICI.items) || [];
+    pdfState.cachedUrls.clear();
+    let cache = null;
+    if ('caches' in window) {
+      try { cache = await caches.open(PDF_CACHE_NAME); } catch {}
+    }
+    for (const it of items) {
+      let found = false;
+      if (cache) {
+        try {
+          const hit = await cache.match(resolvePdfFullUrl(it.url), { ignoreSearch: true });
+          if (hit && !(hit.headers.get('content-type') || '').toLowerCase().includes('text/html')) {
+            found = true;
+          }
+        } catch {}
+      }
+      if (!found) {
+        found = await idbHasPdf(it.id);
+      }
+      if (found) pdfState.cachedUrls.add(it.url);
+    }
+    updatePdfOfflineBar();
+    renderPravilniciList();
+  }
+
+  function updatePdfOfflineBar() {
+    if (!dom.pdfOfflineStatus) return;
+    const items = (PRAVILNICI && PRAVILNICI.items) || [];
+    const total = items.length;
+    const cached = items.filter(it => pdfState.cachedUrls.has(it.url)).length;
+
+    if (total === 0) {
+      dom.pdfOfflineStatus.textContent = 'Нема додадени PDF правилници';
+      dom.pdfOfflineSub.textContent = 'Додадете .pdf документи во папката pravilnici.';
+      return;
+    }
+
+    if (cached === total) {
+      dom.pdfOfflineStatus.textContent = `✓ Сите ${total} PDF правилници се зачувани офлајн`;
+      dom.pdfOfflineSub.textContent = 'Достапни се локално на телефонот за читање и пребарување без интернет.';
+    } else {
+      dom.pdfOfflineStatus.textContent = `Автоматско зачувување: ${cached} од ${total} PDF документи...`;
+      dom.pdfOfflineSub.textContent = 'Правилниците се снимаат автоматски локално на уредот за офлајн работа.';
+    }
+  }
+
+  async function cacheSinglePdf(docMeta) {
+    try {
+      const fullUrl = resolvePdfFullUrl(docMeta.url);
+      // Already stored in IndexedDB?
+      if (await idbHasPdf(docMeta.id)) {
+        pdfState.cachedUrls.add(docMeta.url);
+        return true;
+      }
+      // Check CacheStorage first
+      if ('caches' in window) {
+        try {
+          const cache = await caches.open(PDF_CACHE_NAME);
+          const existing = await cache.match(fullUrl, { ignoreSearch: true });
+          if (existing) {
+            const buf = await existing.clone().arrayBuffer();
+            if (isValidPdfBytes(new Uint8Array(buf))) {
+              await idbPutPdf(docMeta.id, buf);
+              pdfState.cachedUrls.add(docMeta.url);
+              return true;
+            } else {
+              await cache.delete(fullUrl, { ignoreSearch: true });
+            }
+          }
+        } catch {}
+      }
+      // Fetch fresh from server/origin
+      const resp = await fetch(docMeta.url, { cache: 'no-store' });
+      if (!resp.ok) return false;
+      const buf = await resp.clone().arrayBuffer();
+      if (!isValidPdfBytes(new Uint8Array(buf))) return false;
+      await idbPutPdf(docMeta.id, buf);
+      if ('caches' in window) {
+        try {
+          const cache = await caches.open(PDF_CACHE_NAME);
+          await cache.put(fullUrl, resp);
+        } catch {}
+      }
+      pdfState.cachedUrls.add(docMeta.url);
+      return true;
+    } catch {
+      return false;
+    }
+  }
+
+  function renderPravilniciList() {
+    if (!dom.pravilniciContainer) return;
+    const items = (PRAVILNICI && PRAVILNICI.items) || [];
+    const tokens = tokenizeGuideQuery(pdfState.listQuery);
+    if (dom.pravilniciBtnClear) dom.pravilniciBtnClear.hidden = !pdfState.listQuery;
+
+    const filtered = items.filter(it => {
+      if (tokens.length === 0) return true;
+      const blob = expandSynonyms(toCanonicalCyrillic(`${it.num} ${it.title} ${it.filename}`));
+      return tokens.every(t => blob.includes(t));
+    });
+
+    if (filtered.length === 0) {
+      dom.pravilniciContainer.innerHTML = '';
+      if (dom.pravilniciEmptyState) dom.pravilniciEmptyState.hidden = false;
+      return;
+    }
+
+    if (dom.pravilniciEmptyState) dom.pravilniciEmptyState.hidden = true;
+    dom.pravilniciContainer.innerHTML = filtered.map(it => {
+      const isCached = pdfState.cachedUrls.has(it.url);
+      return `
+        <button type="button" class="pdf-doc-card" data-open-pdf="${escapeHtml(it.id)}">
+          <div class="pdf-doc-num">${String(it.num).padStart(2, '0')}</div>
+          <div class="pdf-doc-main">
+            <div class="pdf-doc-title">${highlightMatches(it.title, tokens)}</div>
+            <div class="pdf-doc-meta">
+              <span class="pdf-size-pill">PDF • ${escapeHtml(it.sizeLabel)}</span>
+              ${isCached ? '<span class="pdf-cached-pill">✓ Офлајн</span>' : '<span class="pdf-online-pill">Локален фајл</span>'}
+            </div>
+          </div>
+          <span class="pdf-doc-arrow" aria-hidden="true">→</span>
+        </button>
+      `;
+    }).join('');
+  }
+
+  function autoCacheAllPdfsOnStartup() {
+    if (pdfState.autoCacheStarted) return;
+    const items = (PRAVILNICI && PRAVILNICI.items) || [];
+    if (!items.length) return;
+    pdfState.autoCacheStarted = true;
+
+    // Automatically save ALL PDFs locally on iPhone & Android on app open
+    (async () => {
+      await refreshPdfCacheStatus();
+      const missing = items.filter(it => !pdfState.cachedUrls.has(it.url));
+      for (const docMeta of missing) {
+        await cacheSinglePdf(docMeta);
+        updatePdfOfflineBar();
+        if (pdfState.initialized) renderPravilniciList();
+      }
+    })();
+  }
+
+  function ensurePravilniciInit() {
+    if (!pdfState.initialized) {
+      pdfState.initialized = true;
+      renderPravilniciList();
+      refreshPdfCacheStatus();
+      autoCacheAllPdfsOnStartup();
+    } else {
+      updatePdfOfflineBar();
+    }
+  }
+
+  function closePdfReader() {
+    pdfState.searchToken++;
+    if (pdfState.renderTask) {
+      try { pdfState.renderTask.cancel(); } catch {}
+      pdfState.renderTask = null;
+    }
+    if (pdfState.pdfDoc) {
+      try { pdfState.pdfDoc.destroy(); } catch {}
+      pdfState.pdfDoc = null;
+    }
+    pdfState.activeDocMeta = null;
+    pdfState.pageTexts.clear();
+    pdfState.matches = [];
+    pdfState.matchIdx = -1;
+    pdfState.rotation = 0;
+    setPdfFullscreen(false);
+    if (dom.pravilniciReaderView) dom.pravilniciReaderView.hidden = true;
+    if (dom.pravilniciListView) dom.pravilniciListView.hidden = false;
+    if (pdfState.returnTo) {
+      const ret = pdfState.returnTo;
+      pdfState.returnTo = null;
+      navigateToPage(ret.page, true);
+      requestAnimationFrame(() => {
+        window.scrollTo({ top: ret.scrollY || 0, behavior: 'auto' });
+      });
+      return;
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+  }
+
+  function applyPdfNightUi() {
+    if (dom.pdfCanvas) dom.pdfCanvas.classList.toggle('is-night', pdfState.nightMode);
+    if (dom.btnPdfNight) {
+      dom.btnPdfNight.classList.toggle('is-active', pdfState.nightMode);
+      dom.btnPdfNight.setAttribute('aria-pressed', String(pdfState.nightMode));
+    }
+  }
+
+  function setPdfFullscreen(enabled) {
+    pdfState.fullscreen = Boolean(enabled);
+    if (dom.pravilniciReaderView) dom.pravilniciReaderView.classList.toggle('is-fullscreen', pdfState.fullscreen);
+    if (dom.btnPdfFullscreen) {
+      dom.btnPdfFullscreen.classList.toggle('is-active', pdfState.fullscreen);
+      dom.btnPdfFullscreen.setAttribute('aria-pressed', String(pdfState.fullscreen));
+    }
+    if (dom.btnPdfExitFullscreen) dom.btnPdfExitFullscreen.hidden = !pdfState.fullscreen;
+  }
+
+  function renderPdfBookmarks() {
+    if (!dom.pdfBookmarksBar || !pdfState.activeDocMeta) return;
+    const list = pdfState.bookmarks[pdfState.activeDocMeta.id] || [];
+    const isBookmarked = list.includes(pdfState.pageNum);
+    if (dom.btnPdfBookmark) {
+      dom.btnPdfBookmark.classList.toggle('is-active', isBookmarked);
+      dom.btnPdfBookmark.setAttribute('aria-pressed', String(isBookmarked));
+      dom.btnPdfBookmark.textContent = isBookmarked ? '★ Обележана' : '☆ Обележи';
+    }
+    if (list.length === 0) {
+      dom.pdfBookmarksBar.hidden = true;
+      dom.pdfBookmarksBar.innerHTML = '';
+      return;
+    }
+    dom.pdfBookmarksBar.hidden = false;
+    const pills = list
+      .slice()
+      .sort((a, b) => a - b)
+      .map(p => `<button type="button" class="pdf-bm-pill${p === pdfState.pageNum ? ' is-active' : ''}" data-pdf-jump="${p}">★ Стр. ${p}</button>`)
+      .join('');
+    dom.pdfBookmarksBar.innerHTML = `<span class="pdf-bm-label">Обележани:</span>${pills}`;
+  }
+
+  function updatePdfZoomUi() {
+    const pct = Math.round(pdfState.zoomScale * 100);
+    if (dom.btnPdfZoomReset) dom.btnPdfZoomReset.textContent = `${pct}%`;
+    if (dom.btnPdfZoomOut) dom.btnPdfZoomOut.disabled = pdfState.zoomScale <= PDF_ZOOM_STEPS[0] + 0.01;
+    if (dom.btnPdfZoomIn) dom.btnPdfZoomIn.disabled = pdfState.zoomScale >= PDF_ZOOM_STEPS[PDF_ZOOM_STEPS.length - 1] - 0.01;
+  }
+
+  function updatePdfPageControls() {
+    if (dom.pdfPageInput) {
+      dom.pdfPageInput.value = String(pdfState.pageNum);
+      dom.pdfPageInput.max = String(pdfState.totalPages || 1);
+    }
+    if (dom.pdfPageSlider) {
+      dom.pdfPageSlider.max = String(pdfState.totalPages || 1);
+      dom.pdfPageSlider.value = String(pdfState.pageNum);
+    }
+    if (dom.pdfTotalPages) dom.pdfTotalPages.textContent = String(pdfState.totalPages || 1);
+    if (dom.btnPdfPrevPage) dom.btnPdfPrevPage.disabled = pdfState.pageNum <= 1;
+    if (dom.btnPdfNextPage) dom.btnPdfNextPage.disabled = pdfState.pageNum >= pdfState.totalPages;
+    if (dom.pdfReaderMeta && pdfState.activeDocMeta) {
+      dom.pdfReaderMeta.textContent = `Стр. ${pdfState.pageNum} од ${pdfState.totalPages} • ${pdfState.activeDocMeta.sizeLabel}`;
+    }
+    if (pdfState.activeDocMeta) {
+      pdfState.lastPages[pdfState.activeDocMeta.id] = pdfState.pageNum;
+      saveJsonObj(STORAGE_PDF_LAST_PAGES, pdfState.lastPages);
+      renderPdfBookmarks();
+    }
+  }
+
+  async function renderPdfPage(num) {
+    if (!pdfState.pdfDoc || !dom.pdfCanvas) return;
+    const clamped = Math.max(1, Math.min(pdfState.totalPages, num));
+    pdfState.pageNum = clamped;
+    updatePdfPageControls();
+
+    if (pdfState.renderTask) {
+      try { pdfState.renderTask.cancel(); } catch {}
+      pdfState.renderTask = null;
+    }
+
+    try {
+      const page = await pdfState.pdfDoc.getPage(clamped);
+      const baseViewport = page.getViewport({ scale: 1, rotation: (page.rotate + pdfState.rotation) % 360 });
+      const availWidth = Math.max(280, (dom.pdfCanvasScroll ? dom.pdfCanvasScroll.clientWidth : window.innerWidth) - 16);
+      const fitScale = availWidth / baseViewport.width;
+      const cssScale = fitScale * pdfState.zoomScale;
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+      const viewport = page.getViewport({ scale: cssScale, rotation: (page.rotate + pdfState.rotation) % 360 });
+      const canvas = dom.pdfCanvas;
+      const ctx = canvas.getContext('2d');
+      canvas.width = Math.floor(viewport.width * dpr);
+      canvas.height = Math.floor(viewport.height * dpr);
+      canvas.style.width = `${Math.floor(viewport.width)}px`;
+      canvas.style.height = `${Math.floor(viewport.height)}px`;
+      canvas.style.transform = '';
+
+      // Center when fitting width; left-align when zoomed in so horizontal scroll starts at left edge
+      if (dom.pdfCanvasScroll) {
+        dom.pdfCanvasScroll.style.justifyContent = pdfState.zoomScale > 1.02 ? 'flex-start' : 'center';
+      }
+
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const renderTask = page.render({ canvasContext: ctx, viewport });
+      pdfState.renderTask = renderTask;
+      await renderTask.promise;
+      pdfState.renderTask = null;
+      applyPdfNightUi();
+      if (dom.pdfLoading) dom.pdfLoading.hidden = true;
+    } catch (err) {
+      if (err && err.name === 'RenderingCancelledException') return;
+      if (dom.pdfLoading) {
+        dom.pdfLoading.hidden = false;
+        dom.pdfLoadingText.textContent = 'Грешка при прикажување на страницата.';
+      }
+    }
+  }
+
+  async function openPdfDocument(docId, targetPage = null, returnContext = null) {
+    const items = (PRAVILNICI && PRAVILNICI.items) || [];
+    const docMeta = items.find(i => i.id === docId);
+    if (!docMeta) return;
+
+    if (!window.pdfjsLib) {
+      showToast('PDF читачот не е вчитан');
+      return;
+    }
+
+    pdfState.returnTo = null;
+    closePdfReader();
+    pdfState.returnTo = returnContext;
+    pdfState.activeDocMeta = docMeta;
+    pdfState.zoomIdx = 2;
+    pdfState.zoomScale = 1.0;
+    pdfState.rotation = 0;
+    updatePdfZoomUi();
+    applyPdfNightUi();
+
+    if (dom.pravilniciListView) dom.pravilniciListView.hidden = true;
+    if (dom.pravilniciReaderView) dom.pravilniciReaderView.hidden = false;
+    if (dom.pdfReaderTitle) dom.pdfReaderTitle.textContent = docMeta.title;
+    if (dom.pdfReaderMeta) dom.pdfReaderMeta.textContent = `Вчитување (${docMeta.sizeLabel})...`;
+    if (dom.btnPdfDownload) {
+      dom.btnPdfDownload.href = docMeta.url;
+      dom.btnPdfDownload.setAttribute('download', docMeta.filename);
+    }
+    if (dom.pdfDocSearchInput) dom.pdfDocSearchInput.value = '';
+    if (dom.pdfDocBtnClear) dom.pdfDocBtnClear.hidden = true;
+    if (dom.pdfMatchBar) dom.pdfMatchBar.hidden = true;
+    if (dom.pdfSnippetBox) dom.pdfSnippetBox.hidden = true;
+    if (dom.pdfLoading) {
+      dom.pdfLoading.hidden = false;
+      dom.pdfLoadingText.textContent = `Се вчитува PDF (${docMeta.sizeLabel})...`;
+    }
+    window.scrollTo({ top: 0, behavior: 'auto' });
+
+    try {
+      let arrayBuffer = null;
+      const fullUrl = resolvePdfFullUrl(docMeta.url);
+
+      // 1. Try IndexedDB local PDF store first (works offline on HTTPS, localhost, AND HTTP Wi-Fi)
+      const idbBuf = await idbGetPdf(docMeta.id);
+      if (idbBuf && isValidPdfBytes(new Uint8Array(idbBuf))) {
+        arrayBuffer = idbBuf;
+        pdfState.cachedUrls.add(docMeta.url);
+      }
+
+      // 2. Try CacheStorage offline cache
+      if (!arrayBuffer && 'caches' in window) {
+        try {
+          const cache = await caches.open(PDF_CACHE_NAME);
+          const cachedResp = await cache.match(fullUrl, { ignoreSearch: true });
+          if (cachedResp) {
+            const buf = await cachedResp.arrayBuffer();
+            if (isValidPdfBytes(new Uint8Array(buf))) {
+              arrayBuffer = buf;
+              pdfState.cachedUrls.add(docMeta.url);
+              idbPutPdf(docMeta.id, buf);
+            } else {
+              await cache.delete(fullUrl, { ignoreSearch: true });
+            }
+          }
+        } catch {}
+      }
+
+      // 3. Otherwise fetch fresh from origin, validate %PDF-, and save locally
+      if (!arrayBuffer) {
+        const resp = await fetch(docMeta.url, { cache: 'no-store' });
+        if (!resp.ok) throw new Error(`HTTP ${resp.status}`);
+        const buf = await resp.clone().arrayBuffer();
+        if (!isValidPdfBytes(new Uint8Array(buf))) {
+          throw new Error('Фајлот не е валиден PDF');
+        }
+        arrayBuffer = buf;
+        idbPutPdf(docMeta.id, buf);
+        if ('caches' in window) {
+          try {
+            const cache = await caches.open(PDF_CACHE_NAME);
+            await cache.put(fullUrl, resp);
+          } catch {}
+        }
+        pdfState.cachedUrls.add(docMeta.url);
+        updatePdfOfflineBar();
+        renderPravilniciList();
+      }
+
+      // Load with Worker first; automatically fall back to in-thread (disableWorker: true) on any Chrome/WebView worker block
+      const pdfBytes = new Uint8Array(arrayBuffer);
+      let pdfDoc = null;
+      try {
+        pdfDoc = await window.pdfjsLib.getDocument({ data: pdfBytes.slice() }).promise;
+      } catch {
+        pdfDoc = await window.pdfjsLib.getDocument({ data: pdfBytes.slice(), disableWorker: true }).promise;
+      }
+      if (pdfState.activeDocMeta?.id !== docMeta.id) {
+        pdfDoc.destroy();
+        return;
+      }
+
+      pdfState.pdfDoc = pdfDoc;
+      pdfState.totalPages = pdfDoc.numPages;
+      const savedPage = pdfState.lastPages[docMeta.id];
+      const requestedPage = (targetPage && targetPage >= 1 && targetPage <= pdfDoc.numPages) ? targetPage : null;
+      const startPage = requestedPage || ((savedPage && savedPage >= 1 && savedPage <= pdfDoc.numPages) ? savedPage : 1);
+      pdfState.pageNum = startPage;
+      await renderPdfPage(startPage);
+      if (requestedPage) {
+        showToast(`Отворено на стр. ${requestedPage} од Правилникот`);
+      } else if (startPage > 1) {
+        showToast(`Продолжувате од стр. ${startPage}`);
+      }
+    } catch (err) {
+      if (dom.pdfLoading) {
+        dom.pdfLoading.hidden = false;
+        dom.pdfLoadingText.textContent = 'Не може да се вчита PDF документот. Проверете дали постои во папката pravilnici или освежете ја страната.';
+      }
+      showToast('Неуспешно вчитување на PDF');
+    }
+  }
+
+  function showActivePdfMatch() {
+    if (!pdfState.matches.length || pdfState.matchIdx < 0) {
+      if (dom.pdfSnippetBox) dom.pdfSnippetBox.hidden = true;
+      return;
+    }
+    const m = pdfState.matches[pdfState.matchIdx];
+    if (dom.pdfMatchCount) {
+      dom.pdfMatchCount.textContent = `Резултат ${pdfState.matchIdx + 1} / ${pdfState.matches.length} (стр. ${m.pageNum})`;
+    }
+    if (dom.pdfSnippetBox) {
+      dom.pdfSnippetBox.innerHTML = `<span class="pdf-snippet-page">Стр. ${m.pageNum}:</span> ${m.snippetHtml}`;
+      dom.pdfSnippetBox.hidden = false;
+    }
+    if (pdfState.pageNum !== m.pageNum) {
+      renderPdfPage(m.pageNum);
+    }
+  }
+
+  async function searchInsidePdf() {
+    if (!pdfState.pdfDoc || !dom.pdfDocSearchInput) return;
+    const raw = dom.pdfDocSearchInput.value.trim();
+    const tokens = tokenizeGuideQuery(raw);
+    const myToken = ++pdfState.searchToken;
+
+    if (tokens.length === 0) {
+      pdfState.matches = [];
+      pdfState.matchIdx = -1;
+      if (dom.pdfMatchBar) dom.pdfMatchBar.hidden = true;
+      if (dom.pdfSnippetBox) dom.pdfSnippetBox.hidden = true;
+      return;
+    }
+
+    if (dom.pdfMatchBar) dom.pdfMatchBar.hidden = false;
+    if (dom.pdfMatchCount) dom.pdfMatchCount.textContent = 'Пребарување...';
+
+    const found = [];
+    for (let p = 1; p <= pdfState.totalPages; p++) {
+      if (pdfState.searchToken !== myToken) return;
+      let entry = pdfState.pageTexts.get(p);
+      if (!entry) {
+        if (dom.pdfMatchCount && (p === 1 || p % 5 === 0)) {
+          dom.pdfMatchCount.textContent = `Пребарување стр. ${p}/${pdfState.totalPages}...`;
+        }
+        try {
+          const page = await pdfState.pdfDoc.getPage(p);
+          const tc = await page.getTextContent();
+          const rawText = tc.items.map(it => it.str || '').join(' ').replace(/\s+/g, ' ').trim();
+          entry = { raw: rawText, canon: toCanonicalCyrillic(rawText) };
+          pdfState.pageTexts.set(p, entry);
+        } catch {
+          entry = { raw: '', canon: '' };
+          pdfState.pageTexts.set(p, entry);
+        }
+      }
+
+      if (entry.canon && tokens.every(t => entry.canon.includes(t))) {
+        const firstTok = tokens[0];
+        const idx = entry.canon.indexOf(firstTok);
+        const start = Math.max(0, idx - 55);
+        const end = Math.min(entry.raw.length, idx + firstTok.length + 85);
+        const rawSlice = (start > 0 ? '…' : '') + entry.raw.slice(start, end).trim() + (end < entry.raw.length ? '…' : '');
+        found.push({
+          pageNum: p,
+          snippetHtml: highlightMatches(rawSlice, tokens)
+        });
+      }
+    }
+
+    if (pdfState.searchToken !== myToken) return;
+    pdfState.matches = found;
+    if (found.length === 0) {
+      pdfState.matchIdx = -1;
+      if (dom.pdfMatchCount) dom.pdfMatchCount.textContent = 'Нема пронајден текст во документот';
+      if (dom.pdfSnippetBox) dom.pdfSnippetBox.hidden = true;
+      return;
+    }
+
+    pdfState.matchIdx = 0;
+    showActivePdfMatch();
+  }
+
+  if (dom.pravilniciContainer) {
+    dom.pravilniciContainer.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-open-pdf]');
+      if (btn) openPdfDocument(btn.dataset.openPdf);
+    });
+
+    if (dom.pravilniciSearchInput) {
+      let pDebounce = null;
+      dom.pravilniciSearchInput.addEventListener('input', () => {
+        pdfState.listQuery = dom.pravilniciSearchInput.value;
+        clearTimeout(pDebounce);
+        pDebounce = setTimeout(renderPravilniciList, 60);
+      });
+    }
+    if (dom.pravilniciBtnClear) {
+      dom.pravilniciBtnClear.addEventListener('click', () => {
+        pdfState.listQuery = '';
+        dom.pravilniciSearchInput.value = '';
+        renderPravilniciList();
+        dom.pravilniciSearchInput.focus();
+      });
+    }
+    if (dom.pravilniciBtnReset) {
+      dom.pravilniciBtnReset.addEventListener('click', () => {
+        pdfState.listQuery = '';
+        if (dom.pravilniciSearchInput) dom.pravilniciSearchInput.value = '';
+        renderPravilniciList();
+      });
+    }
+    if (dom.btnPdfBackToList) {
+      dom.btnPdfBackToList.addEventListener('click', closePdfReader);
+    }
+    if (dom.btnPdfPrevPage) {
+      dom.btnPdfPrevPage.addEventListener('click', () => {
+        if (pdfState.pageNum > 1) renderPdfPage(pdfState.pageNum - 1);
+      });
+    }
+    if (dom.btnPdfNextPage) {
+      dom.btnPdfNextPage.addEventListener('click', () => {
+        if (pdfState.pageNum < pdfState.totalPages) renderPdfPage(pdfState.pageNum + 1);
+      });
+    }
+    if (dom.pdfPageInput) {
+      dom.pdfPageInput.addEventListener('change', () => {
+        const v = parseInt(dom.pdfPageInput.value, 10);
+        if (!Number.isNaN(v)) renderPdfPage(v);
+      });
+    }
+    if (dom.btnPdfZoomOut) {
+      dom.btnPdfZoomOut.addEventListener('click', () => {
+        const nextIdx = PDF_ZOOM_STEPS.findIndex(z => z >= pdfState.zoomScale - 0.01) - 1;
+        pdfState.zoomIdx = Math.max(0, nextIdx < 0 ? 0 : nextIdx);
+        pdfState.zoomScale = PDF_ZOOM_STEPS[pdfState.zoomIdx];
+        updatePdfZoomUi();
+        renderPdfPage(pdfState.pageNum);
+      });
+    }
+    if (dom.btnPdfZoomIn) {
+      dom.btnPdfZoomIn.addEventListener('click', () => {
+        const nextIdx = PDF_ZOOM_STEPS.findIndex(z => z > pdfState.zoomScale + 0.01);
+        pdfState.zoomIdx = nextIdx === -1 ? PDF_ZOOM_STEPS.length - 1 : nextIdx;
+        pdfState.zoomScale = PDF_ZOOM_STEPS[pdfState.zoomIdx];
+        updatePdfZoomUi();
+        renderPdfPage(pdfState.pageNum);
+      });
+    }
+    if (dom.btnPdfZoomReset) {
+      dom.btnPdfZoomReset.addEventListener('click', () => {
+        pdfState.zoomIdx = 2;
+        pdfState.zoomScale = 1.0;
+        updatePdfZoomUi();
+        renderPdfPage(pdfState.pageNum);
+      });
+    }
+    if (dom.pdfPageSlider) {
+      dom.pdfPageSlider.addEventListener('input', () => {
+        const v = parseInt(dom.pdfPageSlider.value, 10);
+        if (!Number.isNaN(v) && dom.pdfPageInput) dom.pdfPageInput.value = String(v);
+      });
+      dom.pdfPageSlider.addEventListener('change', () => {
+        const v = parseInt(dom.pdfPageSlider.value, 10);
+        if (!Number.isNaN(v)) renderPdfPage(v);
+      });
+    }
+    if (dom.btnPdfNight) {
+      dom.btnPdfNight.addEventListener('click', () => {
+        pdfState.nightMode = !pdfState.nightMode;
+        try { localStorage.setItem(STORAGE_PDF_NIGHT, pdfState.nightMode ? '1' : '0'); } catch {}
+        applyPdfNightUi();
+        showToast(pdfState.nightMode ? 'Ноќен режим за PDF' : 'Стандарден приказ на PDF');
+      });
+    }
+    if (dom.btnPdfRotate) {
+      dom.btnPdfRotate.addEventListener('click', () => {
+        pdfState.rotation = (pdfState.rotation + 90) % 360;
+        renderPdfPage(pdfState.pageNum);
+        showToast(`Ротација: ${pdfState.rotation}°`);
+      });
+    }
+    if (dom.btnPdfBookmark) {
+      dom.btnPdfBookmark.addEventListener('click', () => {
+        if (!pdfState.activeDocMeta) return;
+        const id = pdfState.activeDocMeta.id;
+        const list = Array.isArray(pdfState.bookmarks[id]) ? pdfState.bookmarks[id] : [];
+        const idx = list.indexOf(pdfState.pageNum);
+        if (idx >= 0) {
+          list.splice(idx, 1);
+          showToast(`Отстранета обелешка за стр. ${pdfState.pageNum}`);
+        } else {
+          list.push(pdfState.pageNum);
+          showToast(`Обележана стр. ${pdfState.pageNum} ★`);
+        }
+        pdfState.bookmarks[id] = list;
+        saveJsonObj(STORAGE_PDF_BOOKMARKS, pdfState.bookmarks);
+        renderPdfBookmarks();
+      });
+    }
+    if (dom.pdfBookmarksBar) {
+      dom.pdfBookmarksBar.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-pdf-jump]');
+        if (!btn) return;
+        const p = parseInt(btn.dataset.pdfJump, 10);
+        if (!Number.isNaN(p)) renderPdfPage(p);
+      });
+    }
+    if (dom.btnPdfCopyPage) {
+      dom.btnPdfCopyPage.addEventListener('click', async () => {
+        if (!pdfState.pdfDoc) return;
+        let entry = pdfState.pageTexts.get(pdfState.pageNum);
+        if (!entry) {
+          try {
+            const page = await pdfState.pdfDoc.getPage(pdfState.pageNum);
+            const tc = await page.getTextContent();
+            const rawText = tc.items.map(it => it.str || '').join(' ').replace(/\s+/g, ' ').trim();
+            entry = { raw: rawText, canon: toCanonicalCyrillic(rawText) };
+            pdfState.pageTexts.set(pdfState.pageNum, entry);
+          } catch {
+            entry = { raw: '', canon: '' };
+          }
+        }
+        if (entry.raw) {
+          copyText(entry.raw, `Копиран текст од стр. ${pdfState.pageNum}!`);
+        } else {
+          showToast('Оваа страница не содржи текст за копирање');
+        }
+      });
+    }
+    if (dom.btnPdfFullscreen) {
+      dom.btnPdfFullscreen.addEventListener('click', () => setPdfFullscreen(!pdfState.fullscreen));
+    }
+    if (dom.btnPdfExitFullscreen) {
+      dom.btnPdfExitFullscreen.addEventListener('click', () => setPdfFullscreen(false));
+    }
+
+    // Native touch gestures on PDF canvas: Pinch-to-Zoom, Double-Tap Zoom & Swipe Page Turn
+    if (dom.pdfCanvasScroll) {
+      let pinchStartDist = 0;
+      let pinchStartScale = 1.0;
+      let pinchRatio = 1.0;
+      let swipeStartX = 0;
+      let swipeStartY = 0;
+      let lastTapTime = 0;
+
+      const touchDist = (t1, t2) => Math.hypot(t1.clientX - t2.clientX, t1.clientY - t2.clientY);
+
+      dom.pdfCanvasScroll.addEventListener('touchstart', (e) => {
+        if (e.touches.length === 2) {
+          pinchStartDist = touchDist(e.touches[0], e.touches[1]);
+          pinchStartScale = pdfState.zoomScale;
+          pinchRatio = 1.0;
+        } else if (e.touches.length === 1) {
+          swipeStartX = e.touches[0].clientX;
+          swipeStartY = e.touches[0].clientY;
+        }
+      }, { passive: true });
+
+      dom.pdfCanvasScroll.addEventListener('touchmove', (e) => {
+        if (e.touches.length === 2 && pinchStartDist > 10 && dom.pdfCanvas) {
+          e.preventDefault();
+          const d = touchDist(e.touches[0], e.touches[1]);
+          pinchRatio = Math.max(0.5, Math.min(3.0, (pinchStartScale * (d / pinchStartDist))) / pinchStartScale);
+          dom.pdfCanvas.style.transform = `scale(${pinchRatio.toFixed(3)})`;
+        }
+      }, { passive: false });
+
+      dom.pdfCanvasScroll.addEventListener('touchend', (e) => {
+        if (pinchStartDist > 0 && e.touches.length < 2) {
+          const nextScale = Math.max(0.5, Math.min(3.0, Math.round(pinchStartScale * pinchRatio * 20) / 20));
+          pinchStartDist = 0;
+          if (Math.abs(nextScale - pdfState.zoomScale) >= 0.05) {
+            pdfState.zoomScale = nextScale;
+            updatePdfZoomUi();
+            renderPdfPage(pdfState.pageNum);
+          } else if (dom.pdfCanvas) {
+            dom.pdfCanvas.style.transform = '';
+          }
+          return;
+        }
+
+        if (e.changedTouches.length === 1) {
+          const dx = e.changedTouches[0].clientX - swipeStartX;
+          const dy = e.changedTouches[0].clientY - swipeStartY;
+          const now = Date.now();
+
+          // Double-tap toggles 100% <-> 175% zoom
+          if (Math.abs(dx) < 14 && Math.abs(dy) < 14) {
+            if (now - lastTapTime < 300) {
+              lastTapTime = 0;
+              pdfState.zoomScale = pdfState.zoomScale > 1.15 ? 1.0 : 1.75;
+              updatePdfZoomUi();
+              renderPdfPage(pdfState.pageNum);
+              return;
+            }
+            lastTapTime = now;
+          }
+
+          // Horizontal swipe flips page when at Fit-Width (<= 105% zoom)
+          if (pdfState.zoomScale <= 1.05 && Math.abs(dx) > 65 && Math.abs(dx) > Math.abs(dy) * 1.6) {
+            if (dx < 0 && pdfState.pageNum < pdfState.totalPages) {
+              renderPdfPage(pdfState.pageNum + 1);
+            } else if (dx > 0 && pdfState.pageNum > 1) {
+              renderPdfPage(pdfState.pageNum - 1);
+            }
+          }
+        }
+      }, { passive: true });
+    }
+    if (dom.pdfDocSearchInput) {
+      dom.pdfDocSearchInput.addEventListener('input', () => {
+        if (dom.pdfDocBtnClear) dom.pdfDocBtnClear.hidden = !dom.pdfDocSearchInput.value;
+        if (!dom.pdfDocSearchInput.value.trim()) searchInsidePdf();
+      });
+      dom.pdfDocSearchInput.addEventListener('keydown', (e) => {
+        if (e.key === 'Enter') {
+          e.preventDefault();
+          searchInsidePdf();
+        }
+      });
+    }
+    if (dom.btnPdfFind) {
+      dom.btnPdfFind.addEventListener('click', searchInsidePdf);
+    }
+    if (dom.pdfDocBtnClear) {
+      dom.pdfDocBtnClear.addEventListener('click', () => {
+        dom.pdfDocSearchInput.value = '';
+        dom.pdfDocBtnClear.hidden = true;
+        searchInsidePdf();
+        dom.pdfDocSearchInput.focus();
+      });
+    }
+    if (dom.btnPdfMatchPrev) {
+      dom.btnPdfMatchPrev.addEventListener('click', () => {
+        if (!pdfState.matches.length) return;
+        pdfState.matchIdx = (pdfState.matchIdx - 1 + pdfState.matches.length) % pdfState.matches.length;
+        showActivePdfMatch();
+      });
+    }
+    if (dom.btnPdfMatchNext) {
+      dom.btnPdfMatchNext.addEventListener('click', () => {
+        if (!pdfState.matches.length) return;
+        pdfState.matchIdx = (pdfState.matchIdx + 1) % pdfState.matches.length;
+        showActivePdfMatch();
+      });
+    }
+  }
+
+  // ------------------------------------------------------------------------
+  // 13d. Сообраќајни Знаци (Catalog, Search, Categories, Modal & PDF Jump)
+  // ------------------------------------------------------------------------
+  const STORAGE_ZNACI_VIEW = 'potsetnik_znaci_view_v1';
+  const znaciState = {
+    rendered: false,
+    query: '',
+    categoryId: '',
+    viewMode: (() => {
+      try {
+        const v = localStorage.getItem(STORAGE_ZNACI_VIEW);
+        return v === 'list' ? 'list' : 'grid';
+      } catch {
+        return 'grid';
+      }
+    })(),
+    activeSign: null
+  };
+
+  const indexedZnaci = (ZNACI && ZNACI.items ? ZNACI.items : []).map((it, idx) => ({
+    ...it,
+    _idx: idx,
+    _codeCanon: toCanonicalCyrillic(`${it.code} ${(it.codes || []).join(' ')}`),
+    _titleCanon: toCanonicalCyrillic(it.title),
+    _blob: expandSynonyms(toCanonicalCyrillic(`${it.code} ${(it.codes || []).join(' ')} ${it.title} ${it.categoryName} ${it.article} ${it.fullText}`))
+  }));
+
+  function renderZnaciChips() {
+    if (!dom.znaciChips || !ZNACI) return;
+    const cats = ZNACI.categories || [];
+    const chips = [
+      `<button type="button" class="chip${!znaciState.categoryId ? ' is-active' : ''}" data-znaci-cat="" aria-pressed="${!znaciState.categoryId}">Сите (${ZNACI.total})</button>`
+    ];
+    for (const c of cats) {
+      const active = znaciState.categoryId === c.id;
+      chips.push(
+        `<button type="button" class="chip${active ? ' is-active' : ''}" data-znaci-cat="${escapeHtml(c.id)}" aria-pressed="${active}">${escapeHtml(c.shortName)} (${c.count})</button>`
+      );
+    }
+    dom.znaciChips.innerHTML = chips.join('');
+  }
+
+  function getFilteredZnaci() {
+    const tokens = tokenizeGuideQuery(znaciState.query);
+    const matched = [];
+    for (const item of indexedZnaci) {
+      if (znaciState.categoryId && item.category !== znaciState.categoryId) continue;
+      if (tokens.length === 0) {
+        matched.push({ item, score: 1 });
+        continue;
+      }
+      if (!tokens.every(t => item._blob.includes(t))) continue;
+      let score = 10;
+      const joined = tokens.join(' ');
+      if (item._codeCanon.includes(joined)) score += 120;
+      if (item._titleCanon.includes(joined)) score += 60;
+      matched.push({ item, score });
+    }
+    if (tokens.length > 0) {
+      matched.sort((a, b) => b.score - a.score || a.item._idx - b.item._idx);
+    }
+    return { results: matched.map(m => m.item), tokens };
+  }
+
+  function renderZnaci() {
+    if (!dom.znaciContainer || !ZNACI) return;
+    znaciState.rendered = true;
+    const { results, tokens } = getFilteredZnaci();
+
+    if (dom.znaciBtnClear) dom.znaciBtnClear.hidden = !znaciState.query;
+    renderZnaciChips();
+
+    if (dom.znaciViewSwitcher) {
+      for (const vb of dom.znaciViewSwitcher.querySelectorAll('.view-btn')) {
+        const active = vb.dataset.zview === znaciState.viewMode;
+        vb.classList.toggle('is-active', active);
+        vb.setAttribute('aria-pressed', String(active));
+      }
+    }
+
+    if (dom.znaciResultsCount) {
+      dom.znaciResultsCount.textContent =
+        results.length === indexedZnaci.length
+          ? `Прикажани сите ${results.length} знаци`
+          : `Пронајдени ${results.length} од ${indexedZnaci.length} знаци`;
+    }
+
+    if (results.length === 0) {
+      dom.znaciContainer.innerHTML = '';
+      if (dom.znaciEmptyState) dom.znaciEmptyState.hidden = false;
+      return;
+    }
+    if (dom.znaciEmptyState) dom.znaciEmptyState.hidden = true;
+
+    const catById = new Map((ZNACI.categories || []).map(c => [c.id, c]));
+
+    if (znaciState.viewMode === 'list') {
+      const listHtml = results.map(s => {
+        const cat = catById.get(s.category);
+        const imgHtml = s.img
+          ? `<img src="${escapeHtml(s.img)}" alt="${escapeHtml(s.title)}" class="znaci-list-thumb" loading="lazy" decoding="async">`
+          : `<div class="znaci-thumb-fallback">${escapeHtml(s.code)}</div>`;
+        return `
+          <button type="button" class="znaci-list-row" data-open-sign="${escapeHtml(s.id)}">
+            <div class="znaci-list-imgwrap">${imgHtml}</div>
+            <div class="znaci-list-info">
+              <div class="znaci-list-meta">
+                <span class="znaci-code-pill" data-zcat="${escapeHtml(s.category)}">${escapeHtml(s.code)}</span>
+                <span class="znaci-cat-mini">${escapeHtml(cat ? cat.shortName : s.categoryName)} • ${escapeHtml(s.article)}</span>
+              </div>
+              <div class="znaci-list-title">${highlightMatches(s.title, tokens)}</div>
+              <div class="znaci-list-desc">${highlightMatches(s.shortDesc, tokens)}</div>
+            </div>
+            <span class="znaci-list-arrow" aria-hidden="true">→</span>
+          </button>
+        `;
+      }).join('');
+      dom.znaciContainer.innerHTML = `<div class="znaci-list">${listHtml}</div>`;
+      return;
+    }
+
+    // Responsive Grid View (2-col on mobile, 3-col on tablet, 4-col on desktop)
+    const gridHtml = results.map(s => {
+      const cat = catById.get(s.category);
+      const imgHtml = s.img
+        ? `<img src="${escapeHtml(s.img)}" alt="${escapeHtml(s.title)}" class="znaci-card-img" loading="lazy" decoding="async">`
+        : `<div class="znaci-img-placeholder"><span>${escapeHtml(s.code)}</span></div>`;
+      return `
+        <button type="button" class="znaci-card" data-open-sign="${escapeHtml(s.id)}">
+          <div class="znaci-card-stage">
+            ${imgHtml}
+            <span class="znaci-code-badge" data-zcat="${escapeHtml(s.category)}">${escapeHtml(s.code)}</span>
+          </div>
+          <div class="znaci-card-body">
+            <div class="znaci-card-cat">${escapeHtml(cat ? cat.shortName : s.categoryName)} • стр. ${s.pdfPage}</div>
+            <div class="znaci-card-title">${highlightMatches(s.title, tokens)}</div>
+            <div class="znaci-card-desc">${highlightMatches(s.shortDesc, tokens)}</div>
+          </div>
+        </button>
+      `;
+    }).join('');
+    dom.znaciContainer.innerHTML = `<div class="znaci-grid">${gridHtml}</div>`;
+  }
+
+  function openSignModal(signId) {
+    const sign = indexedZnaci.find(s => s.id === signId);
+    if (!sign || !dom.signDialog) return;
+    znaciState.activeSign = sign;
+
+    if (dom.signDialogCatPill) {
+      dom.signDialogCatPill.textContent = `${sign.categoryName} • ${sign.article}`;
+    }
+    if (dom.signDialogTitle) {
+      dom.signDialogTitle.textContent = `${sign.title}`;
+    }
+    if (dom.signPdfPageTop) dom.signPdfPageTop.textContent = String(sign.pdfPage);
+    if (dom.signPdfPageBtn) dom.signPdfPageBtn.textContent = String(sign.pdfPage);
+
+    const imgBlock = sign.img
+      ? `<div class="sign-modal-stage"><img src="${escapeHtml(sign.img)}" alt="${escapeHtml(sign.title)}" class="sign-modal-img"></div>`
+      : '';
+
+    const codesList = (sign.codes || [sign.code]).map(c => `<span class="znaci-code-pill" data-zcat="${escapeHtml(sign.category)}">Код ${escapeHtml(c)}</span>`).join('');
+
+    dom.signDialogBody.innerHTML = `
+      ${imgBlock}
+      <div class="sign-modal-meta">
+        ${codesList}
+        <span class="sign-meta-pill">${escapeHtml(sign.article)}</span>
+        <span class="sign-meta-pill">PDF стр. ${sign.pdfPage}</span>
+      </div>
+      <div class="sign-modal-text-box">
+        <div class="sign-modal-text-label">Целосно објаснување од Правилникот</div>
+        <p class="sign-modal-fulltext">${escapeHtml(sign.fullText)}</p>
+      </div>
+    `;
+    dom.signDialogBody.scrollTop = 0;
+
+    if (!dom.signDialog.open) {
+      dom.signDialog.showModal();
+    }
+  }
+
+  function jumpFromSignToPdf() {
+    const sign = znaciState.activeSign;
+    if (!sign) return;
+    const returnScrollY = window.scrollY || 0;
+    if (dom.signDialog && dom.signDialog.open) {
+      dom.signDialog.close();
+    }
+    ensurePravilniciInit();
+    navigateToPage('pravilnici', true);
+    openPdfDocument(ZNACI.sourcePdfId || 'pravilnik-3', sign.pdfPage, {
+      page: 'znaci',
+      scrollY: returnScrollY
+    });
+  }
+
+  if (dom.znaciContainer) {
+    let znaciDebounce = null;
+    if (dom.znaciSearchInput) {
+      dom.znaciSearchInput.addEventListener('input', () => {
+        znaciState.query = dom.znaciSearchInput.value;
+        clearTimeout(znaciDebounce);
+        znaciDebounce = setTimeout(renderZnaci, 60);
+      });
+    }
+    if (dom.znaciBtnClear) {
+      dom.znaciBtnClear.addEventListener('click', () => {
+        znaciState.query = '';
+        dom.znaciSearchInput.value = '';
+        renderZnaci();
+        dom.znaciSearchInput.focus();
+      });
+    }
+    if (dom.znaciBtnReset) {
+      dom.znaciBtnReset.addEventListener('click', () => {
+        znaciState.query = '';
+        znaciState.categoryId = '';
+        if (dom.znaciSearchInput) dom.znaciSearchInput.value = '';
+        renderZnaci();
+      });
+    }
+    if (dom.znaciChips) {
+      dom.znaciChips.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-znaci-cat]');
+        if (!btn) return;
+        znaciState.categoryId = btn.dataset.znaciCat;
+        renderZnaci();
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      });
+    }
+    if (dom.znaciViewSwitcher) {
+      dom.znaciViewSwitcher.addEventListener('click', (e) => {
+        const btn = e.target.closest('[data-zview]');
+        if (!btn) return;
+        const nextView = btn.dataset.zview;
+        if (nextView === znaciState.viewMode) return;
+        znaciState.viewMode = nextView;
+        try { localStorage.setItem(STORAGE_ZNACI_VIEW, nextView); } catch {}
+        renderZnaci();
+      });
+    }
+    dom.znaciContainer.addEventListener('click', (e) => {
+      const card = e.target.closest('[data-open-sign]');
+      if (card) openSignModal(card.dataset.openSign);
+    });
+    if (dom.btnSignOpenPdfTop) {
+      dom.btnSignOpenPdfTop.addEventListener('click', jumpFromSignToPdf);
+    }
+    if (dom.btnSignOpenPdf) {
+      dom.btnSignOpenPdf.addEventListener('click', jumpFromSignToPdf);
+    }
+    if (dom.btnCopySign) {
+      dom.btnCopySign.addEventListener('click', () => {
+        const s = znaciState.activeSign;
+        if (!s) return;
+        const txt = `${s.title} (Код ${s.code} • ${s.categoryName}, ${s.article}, стр. ${s.pdfPage})\n\n${s.fullText}`;
+        copyText(txt, 'Објаснувањето на знакот е копирано!');
+      });
+    }
   }
 
   // Page navigation triggers ([data-go-page]) & Home Quick Shortcuts
@@ -2695,6 +4160,17 @@
       syncLawTabsDom();
       renderList();
       navigateToPage('potsetnik', true);
+      return;
+    }
+
+    const quickPostapka = e.target.closest('[data-quick-postapka]');
+    if (quickPostapka) {
+      guideState.postapkaQuery = '';
+      guideState.postapkaSectionId = quickPostapka.dataset.quickPostapka;
+      guideState.activePlanId = '';
+      if (dom.postapkaSearchInput) dom.postapkaSearchInput.value = '';
+      renderPostapka();
+      navigateToPage('postapka', true);
     }
   });
 
@@ -2723,4 +4199,5 @@
   navigateToPage(resolveInitialPage(), false);
   syncToIndexedDB();
   registerServiceWorker();
+  autoCacheAllPdfsOnStartup();
 })();

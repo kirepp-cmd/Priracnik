@@ -16,20 +16,20 @@
   </script>
   <meta name="theme-color" content="#0f2b5b" media="(prefers-color-scheme: light)">
   <meta name="theme-color" content="#0b1120" media="(prefers-color-scheme: dark)">
-  <meta name="description" content="Локален офлајн потсетник за сообраќајна полиција: ЗБСП, ЗВ, ЗЛК и ЗППЈРМ со оригинален текст од законите.">
+  <meta name="description" content="Локален офлајн прирачник за сообраќајна полиција: ЗБСП, ЗВ, ЗЛК, ЗППЈРМ и КЗ со оригинален текст од законите.">
 
   <!-- iOS / Android Mobile Web App (PWA) -->
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
-  <meta name="apple-mobile-web-app-title" content="Потсетник">
+  <meta name="apple-mobile-web-app-title" content="Прирачник">
   <link rel="manifest" href="manifest.json">
   <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
   <link rel="icon" type="image/png" sizes="32x32" href="icons/favicon-32.png">
   <link rel="shortcut icon" href="icons/favicon-64.png">
   <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
 
-  <title>Потсетник — ЗБСП • ЗВ • ЗЛК</title>
+  <title>Прирачник — ЗБСП • ЗВ • ЗЛК</title>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
@@ -46,7 +46,7 @@
               <img src="icons/icon-192.png" alt="" class="brand-badge-img" width="40" height="40">
             </div>
             <div class="brand-text">
-              <h1 class="app-title">Потсетник</h1>
+              <h1 class="app-title">Прирачник</h1>
             </div>
           </div>
 
@@ -81,7 +81,7 @@
         <!-- Primary Navigation Modules -->
         <section class="home-section" aria-label="Категории">
           <div class="module-grid">
-            <!-- Module 1: Потсетник -->
+            <!-- Module 1: Прирачник -->
             <button type="button" class="module-card module-card-primary" data-go-page="potsetnik">
               <div class="module-card-top">
                 <div class="module-icon icon-potsetnik" aria-hidden="true">
@@ -92,7 +92,7 @@
                 </div>
                 <span class="module-arrow" aria-hidden="true">→</span>
               </div>
-              <div class="module-title">Потсетник</div>
+              <div class="module-title">Прирачник</div>
               <p class="module-desc">
                 Сите внесени членови, глоби во евра и денари, забрани (3–12м) и целосен оригинален текст од законите.
               </p>
@@ -104,7 +104,7 @@
               </div>
             </button>
 
-            <!-- Module 2: Напреден потсетник -->
+            <!-- Module 2: Напреден прирачник -->
             <button type="button" class="module-card module-card-advanced" data-go-page="napreden">
               <div class="module-card-top">
                 <div class="module-icon icon-advanced" aria-hidden="true">
@@ -118,7 +118,7 @@
                 </div>
                 <span class="module-arrow" aria-hidden="true">→</span>
               </div>
-              <div class="module-title">Напреден потсетник</div>
+              <div class="module-title">Напреден прирачник</div>
               <p class="module-desc">
                 Сите целосни закони од базите подредени во посебни категории — пребарување по член, текст, глоби во евра/денари и забрани.
               </p>
@@ -130,7 +130,7 @@
               </div>
             </button>
 
-            <!-- Module 3: Постапка за превземање на УПС и поважни изрази -->
+            <!-- Module 3: Постапка за превземање на УПС, поважни изрази и планови по акциски контроли -->
             <button type="button" class="module-card module-card-postapka" data-go-page="postapka">
               <div class="module-card-top">
                 <div class="module-icon icon-postapka" aria-hidden="true">
@@ -141,45 +141,79 @@
                 </div>
                 <span class="module-arrow" aria-hidden="true">→</span>
               </div>
-              <div class="module-title">Постапка за превземање на УПС и поважни изрази</div>
+              <div class="module-title">Постапка за превземање на УПС, поважни изрази и планови по акциски контроли</div>
               <p class="module-desc">
-                Оперативен прирачник (безобѕирно, исклучување чл. 341–344, опрема, дозволи, брзини) и 17 поважни изрази од ЗБСП и ЗВ.
+                Оперативни постапки (чл. 341–344, опрема, дозволи, брзини), 17 поважни изрази и 8 планови по акциски контроли (План 1–7) со директен линк до Прирачникот.
               </p>
               <div class="module-tags">
                 <span class="mtag mtag-zv"><span id="homePostapkaCount">6</span> постапки</span>
                 <span class="mtag mtag-izrazi"><span id="homeIzraziCount">17</span> изрази</span>
+                <span class="mtag mtag-zbsp"><span id="homePlanoviCount">8</span> планови</span>
                 <span class="mtag mtag-neutral">A− / A+</span>
               </div>
             </button>
 
-            <!-- Module 4: За нас -->
-            <button type="button" class="module-card module-card-info" data-go-page="zanas">
+            <!-- Module 4: Правилници -->
+            <button type="button" class="module-card module-card-pravilnici" data-go-page="pravilnici">
               <div class="module-card-top">
-                <div class="module-icon icon-about" aria-hidden="true">
+                <div class="module-icon icon-pravilnici" aria-hidden="true">
                   <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"/>
-                    <line x1="12" y1="16" x2="12" y2="12"/>
-                    <line x1="12" y1="8" x2="12.01" y2="8"/>
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+                    <polyline points="14 2 14 8 20 8"/>
+                    <line x1="8" y1="13" x2="16" y2="13"/>
+                    <line x1="8" y1="17" x2="13" y2="17"/>
                   </svg>
                 </div>
                 <span class="module-arrow" aria-hidden="true">→</span>
               </div>
-              <div class="module-title">За нас</div>
+              <div class="module-title">Правилници</div>
               <p class="module-desc">
-                Информации за апликацијата, вклучени закони, статус на локалната база и упатство за инсталација на iPhone и Android.
+                Поважни PDF правилници и прирачници за работа на УПС (опрема, технички барања, сообраќајни знаци, полициски работи, локални избори) со пребарување и офлајн читање.
               </p>
               <div class="module-tags">
-                <span class="mtag mtag-neutral">Инфо и база</span>
-                <span class="mtag mtag-neutral">iOS &amp; Android PWA</span>
+                <span class="mtag mtag-zlk"><span id="homePravilniciCount">5</span> PDF документи</span>
+                <span class="mtag mtag-neutral">Пребарување</span>
+                <span class="mtag mtag-izrazi">Офлајн</span>
+              </div>
+            </button>
+
+            <!-- Module 5: Сообраќајни Знаци -->
+            <button type="button" class="module-card module-card-znaci" data-go-page="znaci">
+              <div class="module-card-top">
+                <div class="module-icon icon-znaci" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M10.29 3.86L1.82 18a2 2 0 0 0 1.71 3h16.94a2 2 0 0 0 1.71-3L13.71 3.86a2 2 0 0 0-3.42 0z"/>
+                    <line x1="12" y1="9" x2="12" y2="13"/>
+                    <line x1="12" y1="17" x2="12.01" y2="17"/>
+                  </svg>
+                </div>
+                <span class="module-arrow" aria-hidden="true">→</span>
+              </div>
+              <div class="module-title">Сообраќајни Знаци</div>
+              <p class="module-desc">
+                Сите сообраќајни знаци со слики од Правилникот поделени во 7 категории — брзо пребарување, целосно објаснување и директен скок до страната во PDF.
+              </p>
+              <div class="module-tags">
+                <span class="mtag mtag-zbsp"><span id="homeZnaciCount">309</span> знаци</span>
+                <span class="mtag mtag-zv">7 категории</span>
+                <span class="mtag mtag-zlk">PDF линк</span>
               </div>
             </button>
           </div>
         </section>
 
-        <!-- Quick Shortcuts into Потсетник -->
+        <!-- Quick Shortcuts into Прирачник -->
         <section class="home-section" aria-labelledby="homeQuickTitle">
-          <h2 class="home-section-title" id="homeQuickTitle">Брз пристап во Потсетник</h2>
+          <h2 class="home-section-title" id="homeQuickTitle">Брз пристап во Прирачник</h2>
           <div class="quick-grid">
+            <button type="button" class="quick-tile qt-plans" data-quick-postapka="planovi-section">
+              <span class="qt-code">📋 Планови по Акциска Контрола</span>
+              <span class="qt-label">План 1 – План 7 • Директен пристап во постапка и планови →</span>
+            </button>
+            <button type="button" class="quick-tile qt-kd" data-quick-postapka="postapka-1">
+              <span class="qt-code">⚖️ Постапка на полициските службеници при констатирање на К.Д од областа на сообраќајот</span>
+              <span class="qt-label">Безобѕирно управување • Чл. 297, 297-а, 300, 300-б КЗ →</span>
+            </button>
             <button type="button" class="quick-tile qt-zbsp" data-quick-law="zbsp">
               <span class="qt-code">ЗБСП</span>
               <span class="qt-label">Безбедност во сообраќај</span>
@@ -204,6 +238,10 @@
               <span class="qt-code">★ Омилени</span>
               <span class="qt-label" id="homeFavLabel">Зачувани членови</span>
             </button>
+            <button type="button" class="quick-tile qt-pravilnici" data-go-page="pravilnici">
+              <span class="qt-code">📑 Правилници</span>
+              <span class="qt-label">PDF документи за УПС • Пребарување и офлајн читање →</span>
+            </button>
           </div>
         </section>
       </main>
@@ -222,7 +260,7 @@
               </svg>
             </button>
             <div class="brand-text">
-              <h1 class="app-title">Сообраќаен Потсетник</h1>
+              <h1 class="app-title">Прирачник</h1>
               <p class="app-subtitle">
                 <span class="offline-dot" aria-hidden="true"></span>
                 <span class="js-db-status">Локална база • ЗБСП • ЗВ • ЗЛК</span>
@@ -410,7 +448,7 @@
               </svg>
             </button>
             <div class="brand-text">
-              <h1 class="app-title">Напреден Потсетник</h1>
+              <h1 class="app-title">Напреден Прирачник</h1>
               <p class="app-subtitle">
                 <span class="offline-dot" aria-hidden="true"></span>
                 <span id="advSubtitle">Целосни бази • 1210 членови</span>
@@ -598,10 +636,10 @@
               </svg>
             </button>
             <div class="brand-text">
-              <h1 class="app-title">Постапка и изрази</h1>
+              <h1 class="app-title">Постапка, изрази и планови</h1>
               <p class="app-subtitle">
                 <span class="offline-dot" aria-hidden="true"></span>
-                <span id="postapkaSubtitle">Прирачник • 7 целини</span>
+                <span id="postapkaSubtitle">Прирачник • 8 целини</span>
               </p>
             </div>
           </div>
@@ -648,7 +686,7 @@
             type="search"
             id="postapkaSearchInput"
             class="search-input"
-            placeholder="Пребарај (безобѕирно, 344, опрема, мопед, автопат)..."
+            placeholder="Пребарај (план, алкохол, брзина, 344, опрема, мопед)..."
             autocomplete="off"
             autocorrect="off"
             autocapitalize="off"
@@ -678,7 +716,324 @@
     </div>
 
     <!-- ====================================================================
-         PAGE 5: ЗА НАС (APP INFO & OFFLINE GUIDE)
+         PAGE 5: ПРАВИЛНИЦИ (IN-APP OFFLINE PDF READER & SEARCH)
+         ==================================================================== -->
+    <div id="pagePravilnici" class="app-page" data-page="pravilnici" hidden>
+      <!-- Mode A: List of PDF Rules -->
+      <div id="pravilniciListView" class="pdf-list-view">
+        <header class="app-header">
+          <div class="header-top">
+            <div class="brand">
+              <button type="button" class="icon-btn back-home-btn" data-go-page="home" aria-label="Назад на почетна" title="Назад на почетна">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6"/>
+                </svg>
+              </button>
+              <div class="brand-text">
+                <h1 class="app-title">Правилници</h1>
+                <p class="app-subtitle">
+                  <span class="offline-dot" aria-hidden="true"></span>
+                  <span id="pravilniciSubtitle">PDF документи • Локално читање</span>
+                </p>
+              </div>
+            </div>
+
+            <div class="header-actions">
+              <button type="button" class="icon-btn js-theme-toggle" aria-label="Промени тема" title="Светла / Темна тема">
+                <span class="theme-icon-to-dark">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                  </svg>
+                  <span class="sr-only">Префрли на темна тема</span>
+                </span>
+                <span class="theme-icon-to-light">
+                  <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="5"/>
+                    <line x1="12" y1="1" x2="12" y2="3"/>
+                    <line x1="12" y1="21" x2="12" y2="23"/>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                    <line x1="1" y1="12" x2="3" y2="12"/>
+                    <line x1="21" y1="12" x2="23" y2="12"/>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                  </svg>
+                  <span class="sr-only">Префрли на светла тема</span>
+                </span>
+              </button>
+            </div>
+          </div>
+
+          <div class="search-wrap search-wrap-flush">
+            <label for="pravilniciSearchInput" class="sr-only">Пребарај правилници</label>
+            <svg class="search-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <input
+              type="search"
+              id="pravilniciSearchInput"
+              class="search-input"
+              placeholder="Пребарај правилник (опрема, знаци, технички, полициски)..."
+              autocomplete="off"
+              autocorrect="off"
+              autocapitalize="off"
+              spellcheck="false"
+              enterkeyhint="search"
+            >
+            <button type="button" id="pravilniciBtnClear" class="search-clear" aria-label="Исчисти пребарување" hidden>
+              <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                <line x1="18" y1="6" x2="6" y2="18"/>
+                <line x1="6" y1="6" x2="18" y2="18"/>
+              </svg>
+            </button>
+          </div>
+        </header>
+
+        <main class="reader-main">
+          <div class="pdf-offline-bar" id="pdfOfflineBar">
+            <div class="pdf-offline-info">
+              <strong id="pdfOfflineStatus">Автоматско локално зачувување на PDF...</strong>
+              <span id="pdfOfflineSub">Правилниците се зачувуваат локално на телефонот за читање без интернет.</span>
+            </div>
+          </div>
+
+          <div id="pravilniciContainer" class="pdf-docs-list"></div>
+          <div id="pravilniciEmptyState" class="empty-state" hidden>
+            <h2>Нема пронајден правилник</h2>
+            <p>Обидете се со друг поим или исчистете го пребарувањето.</p>
+            <button type="button" class="btn-primary" id="pravilniciBtnReset">Прикажи ги сите</button>
+          </div>
+        </main>
+      </div>
+
+      <!-- Mode B: In-Window Mobile PDF Reader with Search & Zoom -->
+      <div id="pravilniciReaderView" class="pdf-reader-view" hidden>
+        <header class="app-header pdf-reader-header">
+          <div class="header-top">
+            <div class="brand">
+              <button type="button" class="icon-btn" id="btnPdfBackToList" aria-label="Назад кон Правилници" title="Назад кон Правилници">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                  <polyline points="15 18 9 12 15 6"/>
+                </svg>
+              </button>
+              <div class="brand-text">
+                <h1 class="app-title" id="pdfReaderTitle">Правилник</h1>
+                <p class="app-subtitle" id="pdfReaderMeta">Вчитување PDF...</p>
+              </div>
+            </div>
+
+            <div class="header-actions">
+              <div class="doc-font-controls" role="group" aria-label="Зум на PDF">
+                <button type="button" class="doc-font-btn" id="btnPdfZoomOut" aria-label="Намали зум">−</button>
+                <button type="button" class="doc-font-pct" id="btnPdfZoomReset" aria-label="Стандарден зум">100%</button>
+                <button type="button" class="doc-font-btn" id="btnPdfZoomIn" aria-label="Зголеми зум">+</button>
+              </div>
+              <a id="btnPdfDownload" class="icon-btn" href="#" target="_blank" rel="noopener" aria-label="Отвори или преземи PDF" title="Отвори / Преземи PDF">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                  <polyline points="7 10 12 15 17 10"/>
+                  <line x1="12" y1="15" x2="12" y2="3"/>
+                </svg>
+              </a>
+            </div>
+          </div>
+
+          <!-- In-PDF Full-Text Search Bar -->
+          <div class="pdf-search-row">
+            <div class="search-wrap search-wrap-flush pdf-search-wrap">
+              <label for="pdfDocSearchInput" class="sr-only">Пребарај во PDF документот</label>
+              <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input
+                type="search"
+                id="pdfDocSearchInput"
+                class="search-input"
+                placeholder="Пребарај збор во PDF (кирилица/латиница)..."
+                autocomplete="off"
+                autocorrect="off"
+                autocapitalize="off"
+                spellcheck="false"
+                enterkeyhint="search"
+              >
+              <button type="button" id="pdfDocBtnClear" class="search-clear" aria-label="Исчисти пребарување" hidden>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18"/>
+                  <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </button>
+            </div>
+            <button type="button" class="btn-pdf-find" id="btnPdfFind">Барај</button>
+          </div>
+
+          <!-- Search Results Navigation Strip -->
+          <div class="pdf-match-bar" id="pdfMatchBar" hidden>
+            <span class="pdf-match-count" id="pdfMatchCount">0 резултати</span>
+            <div class="pdf-match-nav">
+              <button type="button" class="pdf-nav-sm" id="btnPdfMatchPrev" aria-label="Претходен резултат">◀</button>
+              <button type="button" class="pdf-nav-sm" id="btnPdfMatchNext" aria-label="Следен резултат">▶</button>
+            </div>
+          </div>
+
+          <!-- Page Navigation Bar -->
+          <div class="pdf-page-bar">
+            <button type="button" class="pdf-page-btn" id="btnPdfPrevPage">◀ Претходна</button>
+            <div class="pdf-page-jump">
+              <span>Стр.</span>
+              <input type="number" id="pdfPageInput" class="pdf-page-input" min="1" value="1" inputmode="numeric" aria-label="Број на страница">
+              <span>/ <strong id="pdfTotalPages">1</strong></span>
+            </div>
+            <button type="button" class="pdf-page-btn" id="btnPdfNextPage">Следна ▶</button>
+          </div>
+
+          <!-- Fast Page Scrubber Slider -->
+          <div class="pdf-slider-row">
+            <input type="range" id="pdfPageSlider" class="pdf-page-slider" min="1" max="1" value="1" aria-label="Брзо листање низ страници">
+          </div>
+
+          <!-- Advanced Reading Tools (Night Filter, Rotate, Bookmark, Copy Page, Fullscreen) -->
+          <div class="pdf-tools-row" role="toolbar" aria-label="Алатки за читање PDF">
+            <button type="button" class="pdf-tool-btn" id="btnPdfNight" aria-pressed="false" title="Ноќен режим за читање (ги чува боите на знаците)">🌙 Ноќен</button>
+            <button type="button" class="pdf-tool-btn" id="btnPdfRotate" title="Ротирај страница за 90°">↻ Ротирај</button>
+            <button type="button" class="pdf-tool-btn" id="btnPdfBookmark" aria-pressed="false" title="Обележи ја тековната страница">☆ Обележи</button>
+            <button type="button" class="pdf-tool-btn" id="btnPdfCopyPage" title="Копирај го текстот од оваа страница">📋 Текст</button>
+            <button type="button" class="pdf-tool-btn" id="btnPdfFullscreen" aria-pressed="false" title="Режим на цел екран">⛶ Екран</button>
+          </div>
+        </header>
+
+        <main class="pdf-viewer-main">
+          <div class="pdf-bookmarks-bar" id="pdfBookmarksBar" hidden></div>
+          <div class="pdf-snippet-box" id="pdfSnippetBox" hidden></div>
+          <div class="pdf-loading" id="pdfLoading" hidden>
+            <div class="pdf-spinner" aria-hidden="true"></div>
+            <p id="pdfLoadingText">Се вчитува PDF документот...</p>
+          </div>
+          <div class="pdf-canvas-scroll" id="pdfCanvasScroll">
+            <canvas id="pdfCanvas" class="pdf-canvas"></canvas>
+          </div>
+          <button type="button" class="pdf-fs-exit" id="btnPdfExitFullscreen" hidden>✕ Излези од цел екран</button>
+        </main>
+      </div>
+    </div>
+
+    <!-- ====================================================================
+         PAGE 5B: СООБРАЌАЈНИ ЗНАЦИ (CATALOG WITH IMAGES, SEARCH & PDF JUMP)
+         ==================================================================== -->
+    <div id="pageZnaci" class="app-page" data-page="znaci" hidden>
+      <header class="app-header">
+        <div class="header-top">
+          <div class="brand">
+            <button type="button" class="icon-btn back-home-btn" data-go-page="home" aria-label="Назад на почетна" title="Назад на почетна">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+            </button>
+            <div class="brand-text">
+              <h1 class="app-title">Сообраќајни Знаци</h1>
+              <p class="app-subtitle">
+                <span class="offline-dot" aria-hidden="true"></span>
+                <span id="znaciSubtitle">309 знаци • 7 категории • PDF Правилник</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <button type="button" class="icon-btn js-theme-toggle" aria-label="Промени тема" title="Светла / Темна тема">
+              <span class="theme-icon-to-dark">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <span class="sr-only">Префрли на темна тема</span>
+              </span>
+              <span class="theme-icon-to-light">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="5"/>
+                  <line x1="12" y1="1" x2="12" y2="3"/>
+                  <line x1="12" y1="21" x2="12" y2="23"/>
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                  <line x1="1" y1="12" x2="3" y2="12"/>
+                  <line x1="21" y1="12" x2="23" y2="12"/>
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <span class="sr-only">Префрли на светла тема</span>
+              </span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Instant Sign Search -->
+        <div class="search-wrap">
+          <label for="znaciSearchInput" class="sr-only">Пребарај сообраќаен знак</label>
+          <svg class="search-icon" viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"/>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+          </svg>
+          <input
+            type="search"
+            id="znaciSearchInput"
+            class="search-input"
+            placeholder="Код (101, 202, 352), име (stop, zabrana, pesacki) или член..."
+            autocomplete="off"
+            autocorrect="off"
+            autocapitalize="off"
+            spellcheck="false"
+            enterkeyhint="search"
+          >
+          <button type="button" id="znaciBtnClear" class="search-clear" aria-label="Исчисти пребарување" hidden>
+            <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+              <line x1="18" y1="6" x2="6" y2="18"/>
+              <line x1="6" y1="6" x2="18" y2="18"/>
+            </svg>
+          </button>
+        </div>
+
+        <!-- Category Filter Chips (all 7 official Rulebook categories) -->
+        <div class="filter-chips filter-chips-wrap" id="znaciChips" role="toolbar" aria-label="Категории на сообраќајни знаци"></div>
+      </header>
+
+      <!-- Results Summary & Grid/List Switcher -->
+      <div class="results-bar">
+        <span id="znaciResultsCount" class="results-count">Вчитување знаци...</span>
+        <div class="view-switcher" id="znaciViewSwitcher" role="group" aria-label="Начин на приказ на знаци">
+          <button type="button" class="view-btn is-active" data-zview="grid" aria-pressed="true">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+              <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+              <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+            </svg>
+            Мрежа
+          </button>
+          <button type="button" class="view-btn" data-zview="list" aria-pressed="false">
+            <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+              <line x1="8" y1="6" x2="21" y2="6"/>
+              <line x1="8" y1="12" x2="21" y2="12"/>
+              <line x1="8" y1="18" x2="21" y2="18"/>
+              <line x1="3" y1="6" x2="3.01" y2="6"/>
+              <line x1="3" y1="12" x2="3.01" y2="12"/>
+              <line x1="3" y1="18" x2="3.01" y2="18"/>
+            </svg>
+            Листа
+          </button>
+        </div>
+      </div>
+
+      <main class="main-content">
+        <div id="znaciContainer" class="znaci-container"></div>
+        <div id="znaciEmptyState" class="empty-state" hidden>
+          <h2>Нема пронајден знак</h2>
+          <p>Обидете се со друг код (пр. 101, 202, 352), поим (забрана, пешачки, брзина, паркирање) или ресетирајте го филтерот.</p>
+          <button type="button" class="btn-primary" id="znaciBtnReset">Прикажи ги сите знаци</button>
+        </div>
+      </main>
+    </div>
+
+    <!-- ====================================================================
+         PAGE 6: ЗА НАС (APP INFO & OFFLINE GUIDE)
          ==================================================================== -->
     <div id="pageAbout" class="app-page" data-page="zanas" hidden>
       <header class="app-header app-header-simple">
@@ -728,8 +1083,8 @@
           <div class="about-shield" aria-hidden="true">
             <img src="icons/icon-192.png" alt="" class="about-shield-img" width="68" height="68">
           </div>
-          <h2>Сообраќаен Потсетник</h2>
-          <p class="about-version" id="aboutVersion">Верзија 2026.7 • v2026-30 (14-Dec-2026) • Локална офлајн PWA апликација</p>
+          <h2>Прирачник</h2>
+          <p class="about-version" id="aboutVersion">Верзија 2026.7 • v2026-44 (22-Dec-2026) • Локална офлајн PWA апликација</p>
           <p class="about-lead">
             Мобилната веб апликација е наменета за брза и ефикасна теренска работа на полициските службеници. Истиот овозможува моментално пребарување на најважните прекршоци, глоби и санкции прикажано во евра и приближна денарска вредност. Мерките на забрана и директен увид во оригиналниот текст на законите.
           </p>
@@ -768,21 +1123,21 @@
               <span class="mtag mtag-zbsp">ЗБСП</span>
               <div>
                 <strong>Закон за безбедност на сообраќајот на патиштата (2026)</strong>
-                <span>158 внесени потсетник-одредби • 437 целосни членови</span>
+                <span>158 внесени прирачник-одредби • 437 целосни членови</span>
               </div>
             </li>
             <li>
               <span class="mtag mtag-zv">ЗВ</span>
               <div>
                 <strong>Закон за возила (2026)</strong>
-                <span>20 внесени потсетник-одредби • 149 целосни членови</span>
+                <span>20 внесени прирачник-одредби • 149 целосни членови</span>
               </div>
             </li>
             <li>
               <span class="mtag mtag-zlk">ЗЛК</span>
               <div>
                 <strong>Закон за личната карта (2023)</strong>
-                <span>1 потсетник-одредба со шаблон • 29 целосни членови</span>
+                <span>1 прирачник-одредба со шаблон • 29 целосни членови</span>
               </div>
             </li>
             <li>
@@ -796,7 +1151,7 @@
               <span class="mtag mtag-kz">КЗ</span>
               <div>
                 <strong>Кривичен законик (2026)</strong>
-                <span>552 целосни членови во Напреден потсетник (10 категории)</span>
+                <span>2 прирачник-одредби • 552 целосни членови во Напреден прирачник (10 категории)</span>
               </div>
             </li>
           </ul>
@@ -839,10 +1194,10 @@
 
         <div class="about-actions">
           <button type="button" class="btn-primary full-width" data-go-page="potsetnik">
-            Отвори Сообраќаен Потсетник →
+            Отвори Прирачник →
           </button>
           <button type="button" class="btn-secondary full-width" data-go-page="napreden">
-            Отвори Напреден Потсетник (1.210 членови) →
+            Отвори Напреден Прирачник (1.210 членови) →
           </button>
         </div>
       </main>
@@ -870,7 +1225,7 @@
           <path d="M12 2L4 5v6c0 5.25 3.4 10.1 8 11.5 4.6-1.4 8-6.25 8-11.5V5l-8-3z"/>
           <path d="M9 12l2 2 4-4"/>
         </svg>
-        <span>Потсетник</span>
+        <span>Прирачник</span>
       </button>
 
       <button type="button" class="bnav-btn" data-go-page="napreden">
@@ -960,14 +1315,51 @@
     </div>
   </dialog>
 
+  <!-- Traffic Sign Detail Modal (<dialog>) -->
+  <dialog id="signDialog" class="sheet-dialog" closedby="any" aria-labelledby="signDialogTitle">
+    <div class="sheet-surface">
+      <div class="sheet-handle-wrap" aria-hidden="true"><div class="sheet-handle"></div></div>
+
+      <div class="sheet-header">
+        <div class="sheet-header-left">
+          <div>
+            <div class="sheet-law-pill" id="signDialogCatPill">Знаци за опасност • Член 10</div>
+            <h1 class="sheet-title" id="signDialogTitle">Сообраќаен знак</h1>
+          </div>
+        </div>
+
+        <div class="sheet-header-actions">
+          <button type="button" class="btn-sign-pdf-top" id="btnSignOpenPdfTop" title="Отвори директно во PDF правилникот">
+            📄 PDF стр. <span id="signPdfPageTop">1</span>
+          </button>
+          <form method="dialog" class="inline-form">
+            <button type="submit" class="icon-btn-sm close-btn" aria-label="Затвори">✕</button>
+          </form>
+        </div>
+      </div>
+
+      <div class="sheet-body" id="signDialogBody"></div>
+
+      <div class="sheet-footer">
+        <button type="button" class="btn-secondary" id="btnCopySign">📋 Копирај</button>
+        <button type="button" class="btn-primary flex-1" id="btnSignOpenPdf">
+          📄 Отвори во PDF (стр. <span id="signPdfPageBtn">1</span>) →
+        </button>
+      </div>
+    </div>
+  </dialog>
+
   <!-- Toast notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
-  <!-- Local Self-Contained Database (works 100% offline & over file://) -->
+  <!-- Local Self-Contained Database & Local PDF.js Engine (100% offline) -->
   <script src="data/potsetnik-db.js"></script>
   <script src="data/advanced-db.js"></script>
   <script src="data/guides-db.js"></script>
   <script src="data/laws-db.js"></script>
+  <script src="data/pravilnici-db.js"></script>
+  <script src="data/znaci-db.js"></script>
+  <script src="vendor/pdfjs/pdf.min.js"></script>
   <script src="app.js"></script>
 </body>
 </html>
