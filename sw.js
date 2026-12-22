@@ -2,7 +2,7 @@
    Service Worker — 100% Offline Cache-First Strategy
    ========================================================================== */
 
-const APP_CACHE_VERSION = 'v2026-44';
+const APP_CACHE_VERSION = 'v2026-45';
 const APP_BUILD_DATE = '22-Dec-2026';
 const CACHE_NAME = `potsetnik-mvr-${APP_CACHE_VERSION}`;
 const PDF_CACHE_NAME = 'potsetnik-mvr-pdfs-v2';
@@ -37,6 +37,47 @@ const PDF_ASSETS = [
   './pravilnici/5.%D0%A3%D0%BB%D0%BE%D0%B3%D0%B0%D1%82%D0%B0%20%D0%BD%D0%B0%20%D0%9F%D0%BE%D0%BB%D0%B8%D1%86%D0%B8%D1%98%D0%B0%D1%82%D0%B0%20%D0%B7%D0%B0%20%D0%B2%D1%80%D0%B5%D0%BC%D0%B5%20%D0%BD%D0%B0%20%D0%9B%D0%BE%D0%BA%D0%B0%D0%BB%D0%BD%D0%B8%20%D0%B8%D0%B7%D0%B1%D0%BE%D1%80%D0%B8%202025.pdf'
 ];
 
+const SIGN_IMG_COUNTS = [
+  ['opasnost', 42],
+  ['zabrani', 44],
+  ['obvrski', 10],
+  ['izvestuvanje', 125],
+  ['vodenje', 22],
+  ['tabli', 47],
+  ['turisticki', 19]
+];
+
+const SIGN_IMG_ASSETS = [];
+for (const [prefix, count] of SIGN_IMG_COUNTS) {
+  for (let i = 1; i <= count; i++) {
+    SIGN_IMG_ASSETS.push(`./znaci-img/${prefix}-${i}.jpg`);
+  }
+}
+
+async function precacheSignImagesIfMissing() {
+  try {
+    const imgCache = await caches.open(SIGN_IMG_CACHE);
+    const missing = [];
+    for (const url of SIGN_IMG_ASSETS) {
+      const existing = await imgCache.match(url, { ignoreSearch: true });
+      if (!existing) missing.push(url);
+    }
+    const BATCH = 12;
+    for (let i = 0; i < missing.length; i += BATCH) {
+      const slice = missing.slice(i, i + BATCH);
+      await Promise.all(slice.map(async (url) => {
+        try {
+          const resp = await fetch(url);
+          const ct = (resp.headers.get('content-type') || '').toLowerCase();
+          if (resp && resp.ok && !ct.includes('text/html')) {
+            await imgCache.put(url, resp);
+          }
+        } catch (e) {}
+      }));
+    }
+  } catch (e) {}
+}
+
 async function precachePdfsIfMissing() {
   try {
     const pdfCache = await caches.open(PDF_CACHE_NAME);
@@ -59,7 +100,10 @@ self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
       .then((cache) => cache.addAll(ASSETS))
-      .then(() => precachePdfsIfMissing())
+      .then(() => Promise.all([
+        precacheSignImagesIfMissing(),
+        precachePdfsIfMissing()
+      ]))
       .then(() => self.skipWaiting())
   );
 });
@@ -95,6 +139,11 @@ self.addEventListener('message', (event) => {
       buildDate: APP_BUILD_DATE,
       cacheName: CACHE_NAME
     });
+  } else if (event.data && event.data.type === 'PRECACHE_ALL_OFFLINE') {
+    event.waitUntil(Promise.all([
+      precacheSignImagesIfMissing(),
+      precachePdfsIfMissing()
+    ]));
   }
 });
 

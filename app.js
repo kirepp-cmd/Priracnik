@@ -367,6 +367,9 @@
     znaciChips: document.getElementById('znaciChips'),
     znaciResultsCount: document.getElementById('znaciResultsCount'),
     znaciViewSwitcher: document.getElementById('znaciViewSwitcher'),
+    znaciOfflineBar: document.getElementById('znaciOfflineBar'),
+    znaciOfflineStatus: document.getElementById('znaciOfflineStatus'),
+    znaciOfflineSub: document.getElementById('znaciOfflineSub'),
     znaciContainer: document.getElementById('znaciContainer'),
     znaciEmptyState: document.getElementById('znaciEmptyState'),
     znaciBtnReset: document.getElementById('znaciBtnReset'),
@@ -2144,9 +2147,13 @@
     }
     if (target === 'pravilnici') {
       ensurePravilniciInit();
+      autoCacheAllPdfsOnStartup(true);
+      autoCacheAllSignImages(true);
     }
-    if (target === 'znaci' && !znaciState.rendered) {
-      renderZnaci();
+    if (target === 'znaci') {
+      if (!znaciState.rendered) renderZnaci();
+      autoCacheAllSignImages(true);
+      autoCacheAllPdfsOnStartup(true);
     }
 
     updateHomeFavLabel();
@@ -2292,7 +2299,7 @@
     } catch {}
   }
 
-  let swVersionInfo = { version: 'v2026-44', buildDate: '22-Dec-2026' };
+  let swVersionInfo = { version: 'v2026-45', buildDate: '22-Dec-2026' };
 
   function renderAboutVersion() {
     if (!dom.aboutVersion) return;
@@ -2365,6 +2372,28 @@
     deferredInstallPrompt = null;
     dom.btnInstallPwa.hidden = true;
   });
+
+  // Automatically trigger full offline download (all 309 sign images + all 5 PDFs) upon PWA install
+  window.addEventListener('appinstalled', () => {
+    triggerSwFullPrecache();
+    autoCacheAllSignImages(true);
+    autoCacheAllPdfsOnStartup(true);
+  });
+
+  function triggerSwFullPrecache() {
+    if (!('serviceWorker' in navigator)) return;
+    try {
+      const target = navigator.serviceWorker.controller;
+      if (target) {
+        target.postMessage({ type: 'PRECACHE_ALL_OFFLINE' });
+      } else {
+        navigator.serviceWorker.ready.then((reg) => {
+          const sw = reg.active || reg.waiting || reg.installing;
+          if (sw) sw.postMessage({ type: 'PRECACHE_ALL_OFFLINE' });
+        }).catch(() => {});
+      }
+    } catch {}
+  }
 
   // ------------------------------------------------------------------------
   // 13. Event Listeners
@@ -3196,20 +3225,28 @@
     }).join('');
   }
 
-  function autoCacheAllPdfsOnStartup() {
-    if (pdfState.autoCacheStarted) return;
+  function autoCacheAllPdfsOnStartup(forceRetry = false) {
+    if (pdfState.autoCacheRunning) return;
     const items = (PRAVILNICI && PRAVILNICI.items) || [];
     if (!items.length) return;
+    if (pdfState.autoCacheStarted && !forceRetry) return;
     pdfState.autoCacheStarted = true;
+    pdfState.autoCacheRunning = true;
 
-    // Automatically save ALL PDFs locally on iPhone & Android on app open
+    // Automatically save ALL PDFs locally on iPhone & Android on app open, install, or entering Правилници/Знаци
     (async () => {
-      await refreshPdfCacheStatus();
-      const missing = items.filter(it => !pdfState.cachedUrls.has(it.url));
-      for (const docMeta of missing) {
-        await cacheSinglePdf(docMeta);
+      try {
+        await refreshPdfCacheStatus();
+        const missing = items.filter(it => !pdfState.cachedUrls.has(it.url));
+        for (const docMeta of missing) {
+          await cacheSinglePdf(docMeta);
+          updatePdfOfflineBar();
+          if (pdfState.initialized) renderPravilniciList();
+        }
+      } finally {
+        pdfState.autoCacheRunning = false;
         updatePdfOfflineBar();
-        if (pdfState.initialized) renderPravilniciList();
+        updateZnaciOfflineBar();
       }
     })();
   }
@@ -3859,8 +3896,90 @@
         return 'grid';
       }
     })(),
-    activeSign: null
+    activeSign: null,
+    imgCacheRunning: false,
+    imgCacheStarted: false,
+    cachedImgCount: 0
   };
+
+  const SIGN_IMG_CACHE = 'potsetnik-mvr-znaci-img-v4';
+
+  function updateZnaciOfflineBar() {
+    if (!dom.znaciOfflineStatus) return;
+    const items = (ZNACI && ZNACI.items) || [];
+    const total = items.filter(it => Boolean(it.img)).length;
+    const cached = Math.min(total, znaciState.cachedImgCount);
+    const pdfItems = (PRAVILNICI && PRAVILNICI.items) || [];
+    const pdfTotal = pdfItems.length;
+    const pdfCached = pdfItems.filter(it => pdfState.cachedUrls.has(it.url)).length;
+
+    if (total === 0) return;
+    if (cached >= total) {
+      dom.znaciOfflineStatus.textContent = pdfCached >= pdfTotal && pdfTotal > 0
+        ? `✓ Сите ${total} слики и ${pdfTotal} PDF правилници се зачувани офлајн`
+        : `✓ Сите ${total} слики од знаците се зачувани офлајн`;
+      dom.znaciOfflineSub.textContent = 'Достапни се локално на телефонот за преглед и пребарување без интернет.';
+    } else {
+      dom.znaciOfflineStatus.textContent = `Автоматско зачувување: ${cached} од ${total} слики од знаци...`;
+      dom.znaciOfflineSub.textContent = 'Сликите и PDF правилникот се снимаат локално на уредот за целосна офлајн работа.';
+    }
+  }
+
+  function autoCacheAllSignImages(forceRetry = false) {
+    if (znaciState.imgCacheRunning) return;
+    const items = ((ZNACI && ZNACI.items) || []).filter(it => Boolean(it.img));
+    if (!items.length) return;
+    if (znaciState.imgCacheStarted && !forceRetry && znaciState.cachedImgCount >= items.length) return;
+    if (!('caches' in window)) {
+      znaciState.cachedImgCount = items.length;
+      updateZnaciOfflineBar();
+      return;
+    }
+
+    znaciState.imgCacheStarted = true;
+    znaciState.imgCacheRunning = true;
+
+    (async () => {
+      try {
+        const cache = await caches.open(SIGN_IMG_CACHE);
+        const missing = [];
+        let cachedCount = 0;
+
+        for (const it of items) {
+          const fullUrl = resolvePdfFullUrl(it.img);
+          let existing = null;
+          try {
+            existing = await cache.match(fullUrl, { ignoreSearch: true });
+          } catch {}
+          if (existing) cachedCount++;
+          else missing.push({ rel: it.img, fullUrl });
+        }
+
+        znaciState.cachedImgCount = cachedCount;
+        updateZnaciOfflineBar();
+
+        const BATCH = 10;
+        for (let i = 0; i < missing.length; i += BATCH) {
+          const slice = missing.slice(i, i + BATCH);
+          await Promise.all(slice.map(async (entry) => {
+            try {
+              const resp = await fetch(entry.rel);
+              const ct = (resp.headers.get('content-type') || '').toLowerCase();
+              if (resp && resp.ok && !ct.includes('text/html')) {
+                await cache.put(entry.fullUrl, resp);
+                znaciState.cachedImgCount++;
+              }
+            } catch {}
+          }));
+          updateZnaciOfflineBar();
+        }
+      } catch {
+      } finally {
+        znaciState.imgCacheRunning = false;
+        updateZnaciOfflineBar();
+      }
+    })();
+  }
 
   const indexedZnaci = (ZNACI && ZNACI.items ? ZNACI.items : []).map((it, idx) => ({
     ...it,
@@ -4200,4 +4319,5 @@
   syncToIndexedDB();
   registerServiceWorker();
   autoCacheAllPdfsOnStartup();
+  autoCacheAllSignImages();
 })();
