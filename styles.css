@@ -443,6 +443,58 @@ button, input {
   object-fit: contain;
 }
 
+/* Header Category Icon Badge (matches Home module icons) */
+.header-cat-icon {
+  width: 34px;
+  height: 34px;
+  border-radius: 9px;
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  border: 1px solid rgba(255, 255, 255, 0.22);
+}
+
+.header-cat-icon svg {
+  width: 19px;
+  height: 19px;
+  display: block;
+}
+
+.hci-potsetnik {
+  background: rgba(56, 189, 248, 0.22);
+  color: #7dd3fc;
+  border-color: rgba(125, 211, 252, 0.42);
+}
+
+.hci-advanced {
+  background: rgba(167, 139, 250, 0.24);
+  color: #ddd6fe;
+  border-color: rgba(196, 181, 253, 0.44);
+}
+
+.hci-postapka {
+  background: rgba(251, 191, 36, 0.22);
+  color: #fde68a;
+  border-color: rgba(253, 224, 71, 0.42);
+}
+
+.hci-pravilnici {
+  background: rgba(248, 113, 113, 0.24);
+  color: #fecaca;
+  border-color: rgba(252, 165, 165, 0.44);
+}
+
+.hci-znaci {
+  background: rgba(251, 146, 60, 0.26);
+  color: #fed7aa;
+  border-color: rgba(253, 186, 116, 0.48);
+}
+
+.znaci-offline-bar {
+  padding: 9px 12px;
+  margin-bottom: 10px;
+}
+
 .brand-text {
   min-width: 0;
 }
@@ -509,6 +561,15 @@ button, input {
   .brand-badge {
     width: 38px;
     height: 38px;
+  }
+  .header-cat-icon {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+  }
+  .header-cat-icon svg {
+    width: 17px;
+    height: 17px;
   }
   .app-title {
     font-size: 0.96rem;
