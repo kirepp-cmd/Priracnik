@@ -2,7 +2,7 @@
 <html lang="mk">
 <head>
   <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
   <meta name="color-scheme" content="light dark">
   <meta name="format-detection" content="telephone=no">
   <script>
@@ -11,6 +11,10 @@
       if (savedScheme === 'light' || savedScheme === 'dark') {
         document.querySelector('meta[name="color-scheme"]').content = savedScheme;
         document.documentElement.setAttribute('data-theme', savedScheme);
+      }
+      var savedHomeView = localStorage.getItem('priracnik_home_view_v1');
+      if (savedHomeView === 'expanded' || savedHomeView === 'compact' || savedHomeView === 'list' || savedHomeView === 'icons') {
+        document.documentElement.setAttribute('data-home-view', savedHomeView);
       }
     } catch (e) {}
   </script>
@@ -51,6 +55,40 @@
           </div>
 
           <div class="header-actions">
+            <button type="button" class="icon-btn" id="btnHomeLayoutToggle" aria-label="Промени приказ на почетна страна" title="Приказ: Проширена картичка / Картичка / Листа / Големи икони">
+              <span class="hv-icon hv-icon-expanded" aria-hidden="true">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="18" height="8" rx="2"/>
+                  <rect x="3" y="13" width="18" height="8" rx="2"/>
+                </svg>
+              </span>
+              <span class="hv-icon hv-icon-compact" aria-hidden="true" hidden>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="4" width="18" height="4.5" rx="1.2"/>
+                  <rect x="3" y="10" width="18" height="4.5" rx="1.2"/>
+                  <rect x="3" y="16" width="18" height="4.5" rx="1.2"/>
+                </svg>
+              </span>
+              <span class="hv-icon hv-icon-list" aria-hidden="true" hidden>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="8" y1="6" x2="21" y2="6"/>
+                  <line x1="8" y1="12" x2="21" y2="12"/>
+                  <line x1="8" y1="18" x2="21" y2="18"/>
+                  <line x1="3" y1="6" x2="3.01" y2="6"/>
+                  <line x1="3" y1="12" x2="3.01" y2="12"/>
+                  <line x1="3" y1="18" x2="3.01" y2="18"/>
+                </svg>
+              </span>
+              <span class="hv-icon hv-icon-icons" aria-hidden="true" hidden>
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="3" width="7.5" height="7.5" rx="2"/>
+                  <rect x="13.5" y="3" width="7.5" height="7.5" rx="2"/>
+                  <rect x="3" y="13.5" width="7.5" height="7.5" rx="2"/>
+                  <rect x="13.5" y="13.5" width="7.5" height="7.5" rx="2"/>
+                </svg>
+              </span>
+            </button>
+
             <button type="button" class="icon-btn js-theme-toggle" aria-label="Промени тема" title="Светла / Темна тема">
               <span class="theme-icon-to-dark">
                 <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
@@ -72,6 +110,14 @@
                 </svg>
                 <span class="sr-only">Префрли на светла тема</span>
               </span>
+            </button>
+
+            <button type="button" class="icon-btn" id="btnHomeAbout" data-go-page="zanas" aria-label="За нас и инфо" title="За нас и информации">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12.01" y2="8"/>
+              </svg>
             </button>
           </div>
         </div>
@@ -197,6 +243,28 @@
                 <span class="mtag mtag-zbsp"><span id="homeZnaciCount">309</span> знаци</span>
                 <span class="mtag mtag-zv">7 категории</span>
                 <span class="mtag mtag-zlk">PDF линк</span>
+              </div>
+            </button>
+
+            <!-- Module 6: Потсетник и Белешки -->
+            <button type="button" class="module-card module-card-beleski" data-go-page="beleski">
+              <div class="module-card-top">
+                <div class="module-icon icon-beleski" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 20h9"/>
+                    <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+                  </svg>
+                </div>
+                <span class="module-arrow" aria-hidden="true">→</span>
+              </div>
+              <div class="module-title">Потсетник и Белешки</div>
+              <p class="module-desc">
+                Лични и службени белешки со бои и закачување, напреден Бележник со форматирање и извоз/увоз, и Потсетник со датум, приоритет и известувања — 100% локално.
+              </p>
+              <div class="module-tags">
+                <span class="mtag mtag-izrazi">Белешки <span id="homeNotesCount">0</span></span>
+                <span class="mtag mtag-zbsp">Бележник</span>
+                <span class="mtag mtag-zv">Потсетник <span id="homeRemindersCount">0</span></span>
               </div>
             </button>
           </div>
@@ -790,6 +858,14 @@
                   <span class="sr-only">Префрли на светла тема</span>
                 </span>
               </button>
+
+              <button type="button" class="icon-btn" data-go-page="zanas" aria-label="За нас и инфо" title="За нас и информации">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <line x1="12" y1="16" x2="12" y2="12"/>
+                  <line x1="12" y1="8" x2="12.01" y2="8"/>
+                </svg>
+              </button>
             </div>
           </div>
 
@@ -998,6 +1074,14 @@
                 <span class="sr-only">Префрли на светла тема</span>
               </span>
             </button>
+
+            <button type="button" class="icon-btn" data-go-page="zanas" aria-label="За нас и инфо" title="За нас и информации">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12.01" y2="8"/>
+              </svg>
+            </button>
           </div>
         </div>
 
@@ -1075,6 +1159,345 @@
     </div>
 
     <!-- ====================================================================
+         PAGE 5C: ПОТСЕТНИК И БЕЛЕШКИ (МОИ БЕЛЕШКИ • БЕЛЕЖНИК • ПОТСЕТНИК)
+         ==================================================================== -->
+    <div id="pageBeleski" class="app-page" data-page="beleski" hidden>
+      <header class="app-header">
+        <div class="header-top">
+          <div class="brand">
+            <button type="button" class="icon-btn back-home-btn" data-go-page="home" aria-label="Назад на почетна" title="Назад на почетна">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="15 18 9 12 15 6"/>
+              </svg>
+            </button>
+            <div class="header-cat-icon hci-beleski" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 20h9"/>
+                <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
+              </svg>
+            </div>
+            <div class="brand-text">
+              <h1 class="app-title">Потсетник и Белешки</h1>
+              <p class="app-subtitle">
+                <span class="offline-dot" aria-hidden="true"></span>
+                <span id="beleskiSubtitle">Локална база • Автоматско снимање</span>
+              </p>
+            </div>
+          </div>
+
+          <div class="header-actions">
+            <button type="button" class="icon-btn js-theme-toggle" aria-label="Промени тема" title="Светла / Темна тема">
+              <span class="theme-icon-to-dark">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/>
+                </svg>
+                <span class="sr-only">Префрли на темна тема</span>
+              </span>
+              <span class="theme-icon-to-light">
+                <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="5"/>
+                  <line x1="12" y1="1" x2="12" y2="3"/>
+                  <line x1="12" y1="21" x2="12" y2="23"/>
+                  <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/>
+                  <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/>
+                  <line x1="1" y1="12" x2="3" y2="12"/>
+                  <line x1="21" y1="12" x2="23" y2="12"/>
+                  <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/>
+                  <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/>
+                </svg>
+                <span class="sr-only">Префрли на светла тема</span>
+              </span>
+            </button>
+
+            <button type="button" class="icon-btn" data-go-page="zanas" aria-label="За нас и инфо" title="За нас и информации">
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"/>
+                <line x1="12" y1="16" x2="12" y2="12"/>
+                <line x1="12" y1="8" x2="12.01" y2="8"/>
+              </svg>
+            </button>
+          </div>
+        </div>
+
+        <!-- Top 3-Category Segmented Switcher -->
+        <nav class="law-tabs beleski-main-tabs" id="beleskiMainTabs" aria-label="Категории на Потсетник и Белешки">
+          <button type="button" class="law-tab is-active" data-btab="notes" aria-pressed="true">
+            <span>Мои белешки</span> <span class="tab-count" id="tabNotesCount">0</span>
+          </button>
+          <button type="button" class="law-tab" data-btab="notepad" aria-pressed="false">
+            <span>Бележник</span>
+          </button>
+          <button type="button" class="law-tab" data-btab="reminders" aria-pressed="false">
+            <span>Потсетник</span> <span class="tab-count" id="tabRemCount">0</span>
+          </button>
+        </nav>
+      </header>
+
+      <!-- Active In-App Reminder Alert Banner (when an alarm fires) -->
+      <div id="reminderAlertBanner" class="rem-alert-banner" role="alert" hidden>
+        <div class="rem-alert-content">
+          <strong id="remAlertTitle">🔔 Потсетник</strong>
+          <span id="remAlertBody"></span>
+        </div>
+        <button type="button" class="rem-alert-close" id="btnDismissRemAlert" aria-label="Затвори известување">✕</button>
+      </div>
+
+      <!-- ================================================================
+           TAB 1: МОИ БЕЛЕШКИ (Google Keep Style)
+           ================================================================ -->
+      <section id="panelNotes" class="beleski-panel is-active" data-bpanel="notes">
+        <div class="beleski-subbar">
+          <div class="beleski-search-row">
+            <div class="search-wrap search-wrap-flush beleski-search-flex">
+              <label for="notesSearchInput" class="sr-only">Пребарај белешки</label>
+              <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input
+                type="search"
+                id="notesSearchInput"
+                class="search-input beleski-light-input"
+                placeholder="Пребарај белешка, наслов, категорија..."
+                autocomplete="off"
+                spellcheck="false"
+                enterkeyhint="search"
+              >
+              <button type="button" id="notesBtnClear" class="search-clear" aria-label="Исчисти пребарување" hidden>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18"/>
+                  <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </button>
+            </div>
+            <button type="button" class="btn-beleski-add" id="btnAddNote">
+              <span aria-hidden="true">＋</span> Нова
+            </button>
+          </div>
+
+          <div class="beleski-chips-row" id="notesCategoryChips" role="toolbar" aria-label="Категории на белешки"></div>
+        </div>
+
+        <div class="results-bar">
+          <span id="notesResultsCount" class="results-count">0 белешки</span>
+          <div class="view-switcher" id="notesViewSwitcher" role="group" aria-label="Приказ на белешки">
+            <button type="button" class="view-btn is-active" data-nview="cards" aria-pressed="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              </svg>
+              Картички
+            </button>
+            <button type="button" class="view-btn" data-nview="list" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <line x1="4" y1="6" x2="20" y2="6"/>
+                <line x1="4" y1="12" x2="20" y2="12"/>
+                <line x1="4" y1="18" x2="20" y2="18"/>
+              </svg>
+              Листа
+            </button>
+          </div>
+        </div>
+
+        <main class="main-content beleski-main">
+          <div id="notesPinnedSection" class="notes-group" hidden>
+            <div class="notes-group-label">📌 Закачени на врвот</div>
+            <div id="notesPinnedContainer" class="notes-grid"></div>
+          </div>
+
+          <div id="notesOtherSection" class="notes-group" hidden>
+            <div class="notes-group-label" id="notesOtherLabel" hidden>Останати белешки</div>
+            <div id="notesContainer" class="notes-grid"></div>
+          </div>
+
+          <div id="notesEmptyState" class="empty-state" hidden>
+            <div class="empty-icon" aria-hidden="true">📝</div>
+            <h2 id="notesEmptyTitle">Нема зачувани белешки</h2>
+            <p id="notesEmptyDesc">Кликнете на „＋ Нова“ за да креирате ваша прва лична или службена белешка со боја и категорија.</p>
+            <button type="button" class="btn-primary" id="btnEmptyAddNote">＋ Додај белешка</button>
+          </div>
+        </main>
+      </section>
+
+      <!-- ================================================================
+           TAB 2: БЕЛЕЖНИК (Notepad + Word Rich Text Editor)
+           ================================================================ -->
+      <section id="panelNotepad" class="beleski-panel" data-bpanel="notepad" hidden>
+        <div class="notepad-shell">
+          <!-- Combined Top Controls: Document Switcher + File Actions -->
+          <div class="notepad-top-controls">
+            <div class="notepad-doc-bar">
+              <select id="notepadDocSelect" class="notepad-doc-select" aria-label="Избери документ во бележникот"></select>
+              <button type="button" class="np-action-btn np-btn-primary" id="btnNotepadNewDoc" title="Нов документ">＋ Нов</button>
+              <button type="button" class="np-action-btn" id="btnNotepadDelDoc" title="Избриши документ">🗑</button>
+            </div>
+            <div class="notepad-io-bar">
+              <button type="button" class="np-action-btn np-btn-format" id="btnToggleNotepadTools" aria-expanded="false" aria-controls="notepadToolbar" title="Прикажи или сокриј алатки за форматирање">Aa Формат</button>
+              <button type="button" class="np-action-btn" id="btnNotepadCopy" title="Копирај го целиот текст">📋 Копирај</button>
+              <button type="button" class="np-action-btn" id="btnNotepadExport" title="Извези документ или резервна копија">⬇ Извези</button>
+              <button type="button" class="np-action-btn" id="btnNotepadImport" title="Увези текст, HTML или резервна копија">⬆ Увези</button>
+              <input type="file" id="notepadImportFile" accept=".txt,.html,.htm,.md,.json,text/plain,text/html,application/json" hidden>
+            </div>
+          </div>
+
+          <!-- Compact Organized Rich-Text Formatting Toolbar (hidden by default; toggled via Aa Формат) -->
+          <div class="notepad-toolbar" id="notepadToolbar" role="toolbar" aria-label="Алатки за уредување на текст" hidden>
+            <button type="button" class="np-tool-btn" data-cmd="bold" title="Задебелен текст (Bold)"><strong>B</strong></button>
+            <button type="button" class="np-tool-btn" data-cmd="italic" title="Закосен текст (Italic)"><em>I</em></button>
+            <button type="button" class="np-tool-btn" data-cmd="underline" title="Подвлечен текст (Underline)"><u>U</u></button>
+            <button type="button" class="np-tool-btn" data-cmd="strikeThrough" title="Прецртан текст"><s>S</s></button>
+            <span class="np-sep" aria-hidden="true"></span>
+            <button type="button" class="np-tool-btn" data-block="H2" title="Наслов">H1</button>
+            <button type="button" class="np-tool-btn" data-block="H3" title="Поднаслов">H2</button>
+            <button type="button" class="np-tool-btn" data-cmd="insertUnorderedList" title="Листа со точки">• Листа</button>
+            <button type="button" class="np-tool-btn" data-cmd="insertOrderedList" title="Нумерирана листа">1. Број</button>
+            <button type="button" class="np-tool-btn" id="btnNotepadChecklist" title="Додај ставка за штиклирање">☑</button>
+            <span class="np-sep" aria-hidden="true"></span>
+            <button type="button" class="np-tool-btn" data-cmd="justifyLeft" title="Порамни лево">⇤</button>
+            <button type="button" class="np-tool-btn" data-cmd="justifyCenter" title="Центрирај">≡</button>
+            <button type="button" class="np-tool-btn" data-cmd="justifyRight" title="Порамни десно">⇥</button>
+            <span class="np-sep" aria-hidden="true"></span>
+            <button type="button" class="np-tool-btn" id="btnNotepadLink" title="Вметни линк (URL)">🔗 Линк</button>
+            <button type="button" class="np-tool-btn" id="btnNotepadFontDown" title="Намали фонт">A−</button>
+            <button type="button" class="np-tool-btn" id="btnNotepadFontUp" title="Зголеми фонт">A+</button>
+            <button type="button" class="np-tool-btn" data-cmd="undo" title="Поништи (Undo)">↶</button>
+            <button type="button" class="np-tool-btn" data-cmd="redo" title="Врати (Redo)">↷</button>
+            <button type="button" class="np-tool-btn" data-cmd="removeFormat" title="Исчисти форматирање">✕ Стил</button>
+          </div>
+
+          <!-- Spacious Writing Surface -->
+          <div class="notepad-paper" id="notepadPaper">
+            <div class="notepad-title-row">
+              <input
+                type="text"
+                id="notepadTitleInput"
+                class="notepad-title-input"
+                placeholder="Наслов на документот (пр. Дневна белешка, Извештај...)"
+                autocomplete="off"
+              >
+              <button type="button" class="np-color-trigger" id="btnNotepadColorToggle" aria-expanded="false" aria-label="Боја на бележникот" title="Избери боја на документот">
+                <span class="np-color-dot swatch-default" id="notepadActiveColorDot" aria-hidden="true"></span>
+                <span>Боја</span>
+              </button>
+            </div>
+            <div class="notepad-color-palette" id="notepadColorPalette" role="radiogroup" aria-label="Избери боја на документот" hidden></div>
+            <div
+              id="notepadEditor"
+              class="notepad-editor"
+              contenteditable="true"
+              role="textbox"
+              aria-multiline="true"
+              aria-label="Простор за пишување во Бележник"
+              data-placeholder="Започнете со пишување... Сè се снима автоматски локално на вашиот уред. За отворање на вметнат линк кликнете на него и притиснете „Отвори линк“."
+            ></div>
+            <div id="notepadLinkPopup" class="notepad-link-popup" hidden>
+              <span id="notepadLinkPreviewUrl" class="notepad-link-url"></span>
+              <div class="notepad-link-actions">
+                <a id="notepadLinkOpenHref" href="#" target="_blank" rel="noopener" class="np-action-btn np-btn-primary">Отвори ↗</a>
+                <button type="button" class="np-action-btn" id="btnNotepadCopyLink">Копирај</button>
+                <button type="button" class="np-action-btn" id="btnNotepadCloseLinkPop">✕</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Auto-save & Word Count Status Footer -->
+          <div class="notepad-status-bar">
+            <span id="notepadSaveStatus" class="np-save-ok">✓ Зачувано локално</span>
+            <span id="notepadStats">0 зборови • 0 знаци</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================================================================
+           TAB 3: ПОТСЕТНИК (Microsoft To Do Style + Notifications)
+           ================================================================ -->
+      <section id="panelReminders" class="beleski-panel" data-bpanel="reminders" hidden>
+        <div class="beleski-subbar">
+          <!-- Notification Permission Strip -->
+          <div class="rem-notif-strip" id="remNotifStrip">
+            <div class="rem-notif-info">
+              <strong id="remNotifStatus">🔔 Известувања за потсетници</strong>
+              <span id="remNotifSub">Овозможете известувања за навремени потсетувања на уредот.</span>
+            </div>
+            <button type="button" class="btn-rem-notif" id="btnEnableNotif">Овозможи</button>
+          </div>
+
+          <div class="beleski-search-row">
+            <div class="search-wrap search-wrap-flush beleski-search-flex">
+              <label for="remSearchInput" class="sr-only">Пребарај потсетници</label>
+              <svg class="search-icon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"/>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+              </svg>
+              <input
+                type="search"
+                id="remSearchInput"
+                class="search-input beleski-light-input"
+                placeholder="Пребарај потсетник, опис, категорија..."
+                autocomplete="off"
+                spellcheck="false"
+                enterkeyhint="search"
+              >
+              <button type="button" id="remBtnClear" class="search-clear" aria-label="Исчисти пребарување" hidden>
+                <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round">
+                  <line x1="18" y1="6" x2="6" y2="18"/>
+                  <line x1="6" y1="6" x2="18" y2="18"/>
+                </svg>
+              </button>
+            </div>
+            <button type="button" class="btn-beleski-add" id="btnAddReminder">
+              <span aria-hidden="true">＋</span> Додај
+            </button>
+          </div>
+
+          <div class="beleski-chips-row" id="remCategoryChips" role="toolbar" aria-label="Категории на потсетници"></div>
+
+          <div class="rem-status-pills" id="remStatusTabs" role="group" aria-label="Статус на потсетници">
+            <button type="button" class="rem-pill is-active" data-rstatus="active" aria-pressed="true">Активни</button>
+            <button type="button" class="rem-pill" data-rstatus="completed" aria-pressed="false">Завршени</button>
+            <button type="button" class="rem-pill" data-rstatus="all" aria-pressed="false">Сите</button>
+          </div>
+        </div>
+
+        <div class="results-bar">
+          <span id="remResultsCount" class="results-count">0 потсетници</span>
+          <div class="view-switcher" id="remViewSwitcher" role="group" aria-label="Приказ на потсетници">
+            <button type="button" class="view-btn is-active" data-rview="list" aria-pressed="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <line x1="4" y1="6" x2="20" y2="6"/>
+                <line x1="4" y1="12" x2="20" y2="12"/>
+                <line x1="4" y1="18" x2="20" y2="18"/>
+              </svg>
+              Листа
+            </button>
+            <button type="button" class="view-btn" data-rview="cards" aria-pressed="false">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true">
+                <rect x="3" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="3" width="7" height="7" rx="1.5"/>
+                <rect x="3" y="14" width="7" height="7" rx="1.5"/>
+                <rect x="14" y="14" width="7" height="7" rx="1.5"/>
+              </svg>
+              Картички
+            </button>
+          </div>
+        </div>
+
+        <main class="main-content beleski-main">
+          <div id="remContainer" class="rem-list"></div>
+
+          <div id="remEmptyState" class="empty-state" hidden>
+            <div class="empty-icon" aria-hidden="true">⏰</div>
+            <h2 id="remEmptyTitle">Нема закажани потсетници</h2>
+            <p id="remEmptyDesc">Додадете потсетник со датум, час, приоритет и време на известување.</p>
+            <button type="button" class="btn-primary" id="btnEmptyAddRem">＋ Додај потсетник</button>
+          </div>
+        </main>
+      </section>
+    </div>
+
+    <!-- ====================================================================
          PAGE 6: ЗА НАС (APP INFO & OFFLINE GUIDE)
          ==================================================================== -->
     <div id="pageAbout" class="app-page" data-page="zanas" hidden>
@@ -1126,7 +1549,7 @@
             <img src="icons/icon-192.png" alt="" class="about-shield-img" width="68" height="68">
           </div>
           <h2>Прирачник</h2>
-          <p class="about-version" id="aboutVersion">Верзија 2026.7 • v2026-52 (25-Dec-2026) • Локална офлајн PWA апликација</p>
+          <p class="about-version" id="aboutVersion">Верзија 2026.7 • v2026-62 (26-Dec-2026) • Локална офлајн PWA апликација</p>
           <p class="about-lead">
             Мобилната веб апликација е наменета за брза и ефикасна теренска работа на полициските службеници. Истиот овозможува моментално пребарување на најважните прекршоци, глоби и санкции прикажано во евра и приближна денарска вредност. Мерките на забрана и директен увид во оригиналниот текст на законите. Оваа апликација е независен информативен прирачник и не е официјална апликација на МВР или друга државна институција. Апликацијата не користи, не собира и не презема никакви лични податоци од корисниците и работи целосно офлајн на уредот.
           </p>
@@ -1283,13 +1706,12 @@
         <span>Напреден</span>
       </button>
 
-      <button type="button" class="bnav-btn" data-go-page="zanas">
-        <svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-          <circle cx="12" cy="12" r="10"/>
-          <line x1="12" y1="16" x2="12" y2="12"/>
-          <line x1="12" y1="8" x2="12.01" y2="8"/>
+      <button type="button" class="bnav-btn" data-go-page="beleski" data-go-btab="notepad">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M12 20h9"/>
+          <path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/>
         </svg>
-        <span>За нас</span>
+        <span>Бележник</span>
       </button>
     </nav>
   </div>
@@ -1394,6 +1816,232 @@
     </div>
   </dialog>
 
+  <!-- Add / Edit Note Modal (<dialog>) -->
+  <dialog id="noteDialog" class="sheet-dialog sheet-form-top" closedby="any" aria-labelledby="noteDialogTitle">
+    <div class="sheet-surface">
+      <div class="sheet-handle-wrap" aria-hidden="true"><div class="sheet-handle"></div></div>
+      <div class="sheet-header">
+        <div>
+          <div class="sheet-law-pill">Мои белешки</div>
+          <h1 class="sheet-title" id="noteDialogTitle">Нова белешка</h1>
+        </div>
+        <div class="sheet-header-actions">
+          <button type="button" class="icon-btn-sm" id="btnNoteModalPin" aria-label="Закачи на врвот" aria-pressed="false" title="Закачи на врвот (Pin)">📌</button>
+          <button type="button" class="icon-btn-sm" id="btnNoteModalFav" aria-label="Означи како омилена" aria-pressed="false" title="Омилена со ѕвезда">☆</button>
+          <form method="dialog" class="inline-form">
+            <button type="submit" class="icon-btn-sm close-btn" aria-label="Затвори">✕</button>
+          </form>
+        </div>
+      </div>
+
+      <form id="noteForm" class="sheet-body beleski-form">
+        <input type="hidden" id="noteEditId">
+        <div class="bform-group">
+          <label for="noteTitleInput" class="bform-label">Наслов на белешката</label>
+          <input type="text" id="noteTitleInput" class="bform-input" placeholder="Пр. Службени забелешки, Контрола..." enterkeyhint="next" autofocus>
+        </div>
+
+        <div class="bform-group">
+          <label for="noteContentInput" class="bform-label">Содржина</label>
+          <textarea id="noteContentInput" class="bform-textarea" rows="4" placeholder="Внесете текст на белешката..."></textarea>
+        </div>
+
+        <div class="bform-group">
+          <label for="noteCategorySelect" class="bform-label">Категорија</label>
+          <div class="bform-inline-add">
+            <select id="noteCategorySelect" class="bform-select"></select>
+            <button type="button" class="btn-inline-cat" id="btnNoteInlineNewCat" title="Додај нова категорија">＋ Нова</button>
+          </div>
+        </div>
+
+        <div class="bform-group">
+          <span class="bform-label">Боја на белешката</span>
+          <div class="color-swatches" id="noteColorSwatches" role="radiogroup" aria-label="Боја на белешката"></div>
+        </div>
+
+        <div class="note-meta-timestamps" id="noteModalMeta" hidden></div>
+      </form>
+
+      <div class="sheet-footer">
+        <button type="button" class="btn-danger-outline" id="btnNoteDelete" title="Избриши белешка" aria-label="Избриши белешка" hidden>🗑</button>
+        <button type="button" class="btn-secondary" id="btnNoteCopy" hidden>📋 Копирај</button>
+        <button type="button" class="btn-primary flex-1" id="btnNoteSave">✓ Зачувај</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Add / Edit Reminder Modal (<dialog>) -->
+  <dialog id="reminderDialog" class="sheet-dialog sheet-form-top" closedby="any" aria-labelledby="remDialogTitle">
+    <div class="sheet-surface">
+      <div class="sheet-handle-wrap" aria-hidden="true"><div class="sheet-handle"></div></div>
+      <div class="sheet-header">
+        <div>
+          <div class="sheet-law-pill">Потсетник</div>
+          <h1 class="sheet-title" id="remDialogTitle">Нов потсетник</h1>
+        </div>
+        <form method="dialog" class="inline-form">
+          <button type="submit" class="icon-btn-sm close-btn" aria-label="Затвори">✕</button>
+        </form>
+      </div>
+
+      <form id="reminderForm" class="sheet-body beleski-form">
+        <input type="hidden" id="remEditId">
+        <div class="bform-group">
+          <label for="remTitleInput" class="bform-label">Наслов *</label>
+          <input type="text" id="remTitleInput" class="bform-input" placeholder="Пр. Дежурство, Обука, Состанок..." enterkeyhint="next" required autofocus>
+        </div>
+
+        <div class="bform-row-2">
+          <div class="bform-group">
+            <label for="remDateInput" class="bform-label">Датум *</label>
+            <input type="date" id="remDateInput" class="bform-input" required>
+          </div>
+          <div class="bform-group">
+            <label for="remTimeInput" class="bform-label">Час *</label>
+            <input type="time" id="remTimeInput" class="bform-input" required>
+          </div>
+        </div>
+
+        <div class="bform-group">
+          <label for="remCategorySelect" class="bform-label">Категорија</label>
+          <div class="bform-inline-add">
+            <select id="remCategorySelect" class="bform-select"></select>
+            <button type="button" class="btn-inline-cat" id="btnRemInlineNewCat" title="Додај нова категорија">＋ Нова</button>
+          </div>
+        </div>
+
+        <div class="bform-group">
+          <span class="bform-label">Приоритет</span>
+          <div class="priority-picker" id="remPriorityPicker" role="radiogroup" aria-label="Приоритет">
+            <button type="button" class="prio-btn prio-low" data-prio="low" aria-pressed="false">● Низок</button>
+            <button type="button" class="prio-btn prio-medium is-active" data-prio="medium" aria-pressed="true">● Среден</button>
+            <button type="button" class="prio-btn prio-high" data-prio="high" aria-pressed="false">● Висок</button>
+          </div>
+        </div>
+
+        <div class="bform-group">
+          <label for="remNotifySelect" class="bform-label">Известување (нотификација)</label>
+          <select id="remNotifySelect" class="bform-select">
+            <option value="-1">Не ме потсетувај</option>
+            <option value="0">Во точно закажаното време</option>
+            <option value="10" selected>10 минути порано</option>
+            <option value="20">20 минути порано</option>
+            <option value="30">30 минути порано</option>
+            <option value="60">1 час порано</option>
+            <option value="120">2 часа порано</option>
+            <option value="1440">1 ден порано</option>
+          </select>
+        </div>
+
+        <div class="bform-group">
+          <span class="bform-label">Боја на потсетникот</span>
+          <div class="color-swatches" id="remColorSwatches" role="radiogroup" aria-label="Боја на потсетникот"></div>
+        </div>
+
+        <div class="bform-group">
+          <label for="remDescInput" class="bform-label">Краток опис</label>
+          <textarea id="remDescInput" class="bform-textarea" rows="3" placeholder="Дополнителни детали, локација, забелешка..."></textarea>
+        </div>
+      </form>
+
+      <div class="sheet-footer">
+        <button type="button" class="btn-danger-outline" id="btnRemDelete" hidden>🗑</button>
+        <button type="button" class="btn-secondary" id="btnRemExportIcs" hidden title="Додај во телефонски календар (.ics)">📅 Календар</button>
+        <button type="button" class="btn-primary flex-1" id="btnRemSave">✓ Зачувај потсетник</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Insert Link Modal for Бележник (<dialog>) -->
+  <dialog id="beleskiLinkDialog" class="sheet-dialog sheet-compact sheet-form-top" closedby="any" aria-labelledby="linkDialogTitle">
+    <div class="sheet-surface">
+      <div class="sheet-handle-wrap" aria-hidden="true"><div class="sheet-handle"></div></div>
+      <div class="sheet-header">
+        <div>
+          <div class="sheet-law-pill">Бележник</div>
+          <h1 class="sheet-title" id="linkDialogTitle">Вметни линк</h1>
+        </div>
+        <form method="dialog" class="inline-form">
+          <button type="submit" class="icon-btn-sm close-btn" aria-label="Затвори">✕</button>
+        </form>
+      </div>
+      <div class="sheet-body beleski-form">
+        <div class="bform-group">
+          <label for="npLinkUrlInput" class="bform-label">Веб адреса (URL)</label>
+          <input type="url" id="npLinkUrlInput" class="bform-input" placeholder="https://example.com" autofocus>
+        </div>
+        <div class="bform-group">
+          <label for="npLinkTextInput" class="bform-label">Текст на линкот (опционално)</label>
+          <input type="text" id="npLinkTextInput" class="bform-input" placeholder="Пр. Службен весник">
+        </div>
+      </div>
+      <div class="sheet-footer">
+        <form method="dialog" class="inline-form">
+          <button type="submit" class="btn-secondary">Откажи</button>
+        </form>
+        <button type="button" class="btn-primary flex-1" id="btnConfirmInsertLink">🔗 Вметни линк</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Export Options Modal for Бележник (<dialog>) -->
+  <dialog id="beleskiExportDialog" class="sheet-dialog sheet-compact" closedby="any" aria-labelledby="exportDialogTitle">
+    <div class="sheet-surface">
+      <div class="sheet-handle-wrap" aria-hidden="true"><div class="sheet-handle"></div></div>
+      <div class="sheet-header">
+        <div>
+          <div class="sheet-law-pill">Бележник • Извоз</div>
+          <h1 class="sheet-title" id="exportDialogTitle">Избери формат за извоз</h1>
+        </div>
+        <form method="dialog" class="inline-form">
+          <button type="submit" class="icon-btn-sm close-btn" aria-label="Затвори">✕</button>
+        </form>
+      </div>
+      <div class="sheet-body export-options-list">
+        <button type="button" class="export-opt-btn" id="btnExpDocHtml">
+          <strong>📄 Форматиран документ (.html)</strong>
+          <span>Го зачувува тековниот бележник со наслови, болд, листи и линкови (се отвора во Word и прелистувач).</span>
+        </button>
+        <button type="button" class="export-opt-btn" id="btnExpDocTxt">
+          <strong>📝 Чист текст (.txt)</strong>
+          <span>Едноставен текстуален фајл компатибилен со сите уреди и Notepad.</span>
+        </button>
+        <button type="button" class="export-opt-btn" id="btnExpFullBackup">
+          <strong>💾 Целосна резервна копија (.json)</strong>
+          <span>Ги извезува сите Мои белешки, Бележник документи, Потсетници и категории — може да се увезе на друг телефон.</span>
+        </button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Add Custom Category Modal (<dialog>) -->
+  <dialog id="beleskiCatDialog" class="sheet-dialog sheet-compact sheet-form-top" closedby="any" aria-labelledby="bCatDialogTitle">
+    <div class="sheet-surface">
+      <div class="sheet-handle-wrap" aria-hidden="true"><div class="sheet-handle"></div></div>
+      <div class="sheet-header">
+        <div>
+          <div class="sheet-law-pill">Категории</div>
+          <h1 class="sheet-title" id="bCatDialogTitle">Нова категорија</h1>
+        </div>
+        <form method="dialog" class="inline-form">
+          <button type="submit" class="icon-btn-sm close-btn" aria-label="Затвори">✕</button>
+        </form>
+      </div>
+      <div class="sheet-body beleski-form">
+        <div class="bform-group">
+          <label for="bCatNameInput" class="bform-label">Име на категоријата</label>
+          <input type="text" id="bCatNameInput" class="bform-input" placeholder="Пр. Дежурство, Возило, Задачи..." maxlength="40" autofocus>
+        </div>
+      </div>
+      <div class="sheet-footer">
+        <form method="dialog" class="inline-form">
+          <button type="submit" class="btn-secondary">Откажи</button>
+        </form>
+        <button type="button" class="btn-primary flex-1" id="btnConfirmNewCat">＋ Додај категорија</button>
+      </div>
+    </div>
+  </dialog>
+
   <!-- Toast notification -->
   <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
 
@@ -1406,5 +2054,6 @@
   <script src="data/znaci-db.js"></script>
   <script src="vendor/pdfjs/pdf.min.js"></script>
   <script src="app.js"></script>
+  <script src="beleski.js"></script>
 </body>
 </html>
