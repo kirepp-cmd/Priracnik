@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <title>Политика за приватност — Прирачник</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+  <style>
+    :root {
+      --bg: #f4f7fb;
+      --surface: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbe3ee;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-text: #92400e;
+      --ok-bg: #ecfdf5;
+      --ok-border: #6ee7b7;
+      --ok-text: #065f46;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111a2e;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #23314d;
+        --primary: #60a5fa;
+        --primary-soft: rgba(59, 130, 246, 0.14);
+        --warn-bg: rgba(245, 158, 11, 0.14);
+        --warn-border: rgba(251, 191, 36, 0.42);
+        --warn-text: #fde68a;
+        --ok-bg: rgba(16, 185, 129, 0.14);
+        --ok-border: rgba(52, 211, 153, 0.42);
+        --ok-text: #a7f3d0;
+      }
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      padding: 20px 14px 48px;
+    }
+    .wrap {
+      max-width: 780px;
+      margin: 0 auto;
+    }
+    .header {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      margin-bottom: 18px;
+      padding: 16px 18px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+    }
+    .header img {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+    .header h1 {
+      margin: 0;
+      font-size: 1.28rem;
+      line-height: 1.25;
+    }
+    .header p {
+      margin: 3px 0 0;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px 20px;
+      margin-bottom: 14px;
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+      color: var(--text);
+    }
+    .card p {
+      margin: 0 0 10px;
+      font-size: 0.94rem;
+    }
+    .card p:last-child { margin-bottom: 0; }
+    .card ul {
+      margin: 6px 0 0;
+      padding-left: 20px;
+      font-size: 0.93rem;
+    }
+    .card li { margin-bottom: 6px; }
+    .notice-disclaimer {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+    }
+    .notice-disclaimer h2 { color: inherit; }
+    .notice-offline {
+      background: var(--ok-bg);
+      border: 1px solid var(--ok-border);
+      color: var(--ok-text);
+    }
+    .notice-offline h2 { color: inherit; }
+    a {
+      color: var(--primary);
+      text-decoration: none;
+      font-weight: 600;
+    }
+    a:hover { text-decoration: underline; }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 6px;
+      padding: 9px 14px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      font-size: 0.9rem;
+    }
+    .meta {
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 18px;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="header">
+      <img src="icons/icon-192.png" alt="Прирачник икона" width="48" height="48">
+      <div>
+        <h1>Политика за приватност и одрекување од одговорност</h1>
+        <p>Апликација: <strong>Прирачник</strong> • Последно ажурирање: 25.12.2026</p>
+      </div>
+    </header>
+
+    <section class="card notice-disclaimer">
+      <h2>Важно известување (Независна апликација)</h2>
+      <p>
+        <strong>Оваа апликација е независен информативен прирачник и не е официјална апликација на МВР или друга државна институција.</strong>
+      </p>
+      <p>
+        Апликацијата не претставува владин орган и не е развиена, одобрена ниту спонзорирана од Министерството за внатрешни работи (МВР) или било која друга државна институција на Република Македонија.
+      </p>
+    </section>
+
+    <section class="card notice-offline">
+      <h2>Приватност и офлајн работа (0% собирање податоци)</h2>
+      <p>
+        <strong>Апликацијата не користи, не собира и не презема никакви лични податоци од корисниците и работи целосно офлајн на уредот.</strong>
+      </p>
+      <ul>
+        <li>Не бара регистрација, корисничка сметка, најава, телефонски број ниту е-маил адреса.</li>
+        <li>Не собира локација (GPS), контакти, камера, микрофон, идентификатори на уредот ниту историја на користење.</li>
+        <li>Не користи надворешни бази на податоци, аналитика, колачиња за следење (tracking cookies) ниту реклами (Ads).</li>
+        <li>Не испраќа ниту споделува податоци со трети страни или надворешни сервери.</li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Локално складирање на уредот</h2>
+      <p>
+        За да функционира брзо и целосно без интернет, апликацијата ги чува исклучиво на вашиот уред (во <code>IndexedDB</code>, <code>CacheStorage</code> и <code>localStorage</code>) следните податоци:
+      </p>
+      <ul>
+        <li>Локалната текстуална база на прописи, PDF правилници и слики од сообраќајни знаци (за офлајн преглед).</li>
+        <li>Вашите лични подесувања на интерфејсот: избрана светла/темна тема, големина на фонт, зачувани омилени членови и обележани страници во PDF.</li>
+      </ul>
+      <p>
+        Овие податоци никогаш не го напуштаат вашиот телефон и можете целосно да ги избришете во секое време со бришење на податоците на апликацијата или нејзино деинсталирање.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Извори на правни информации</h2>
+      <p>
+        Апликацијата користи исклучиво <strong>информации од јавен карактер</strong>. Текстовите на законите и правилниците вклучени во прирачникот потекнуваат од јавно достапни службени објави на Република Македонија:
+      </p>
+      <ul>
+        <li>Службен весник на Република Македонија — <a href="https://www.slvesnik.com.mk/" target="_blank" rel="noopener">www.slvesnik.com.mk</a></li>
+        <li>МВР - Закони — <a href="https://mvr.gov.mk/mk-MK/legislativa/zakoni" target="_blank" rel="noopener">mvr.gov.mk/mk-MK/legislativa/zakoni</a></li>
+        <li>Закон за безбедност на сообраќајот на патиштата (ЗБСП), Закон за возила (ЗВ), Закон за личната карта (ЗЛК), Закон за прекршоците против јавниот ред и мир (ЗППЈРМ), Кривичен законик (КЗ) и придружни правилници.</li>
+      </ul>
+      <p>
+        Содржината има исклучиво информативна и помошна намена. За официјално важечки текстови и измени секогаш консултирајте ги објавите во Службен весник.
+      </p>
+    </section>
+
+    <section class="card">
+      <h2>Контакт</h2>
+      <p>За прашања, предлози или корекции во врска со оваа политика за приватност, контактирајте ги авторите:</p>
+      <ul>
+        <li>Кирил Жежоски — <a href="mailto:kirepp@gmail.com">kirepp@gmail.com</a></li>
+        <li>Стефан Митаноски — <a href="mailto:stefanmitanoskiii@gmail.com">stefanmitanoskiii@gmail.com</a></li>
+      </ul>
+    </section>
+
+    <section class="card">
+      <h2>Privacy Policy &amp; Non-Government Disclaimer (English Summary)</h2>
+      <p>
+        <strong>Disclaimer:</strong> This application (<em>Priracnik</em>) is an independent informational reference handbook and is <strong>not</strong> an official application of the Ministry of Interior (MVR) or any other government entity.
+      </p>
+      <p>
+        <strong>Zero Data Collection &amp; Offline Operation:</strong> The application operates 100% offline on the user's device. It does <strong>not</strong> collect, transmit, store on external servers, or share any personal or sensitive user data. No accounts, analytics, advertising SDKs, or third-party trackers are used. Local browser/device storage (<code>IndexedDB</code>, <code>CacheStorage</code>, <code>localStorage</code>) is used exclusively on-device to store the offline reference texts, PDF manuals, sign images, theme preference, font size, and bookmarks.
+      </p>
+      <p>
+        <strong>Public Information Sources:</strong> This application uses exclusively <strong>public information</strong> (информации од јавен карактер). All legislative texts and regulations are compiled from publicly available official publications of the Official Gazette of the Republic of North Macedonia (<a href="https://www.slvesnik.com.mk/" target="_blank" rel="noopener">www.slvesnik.com.mk</a>) and MVR - Laws (<a href="https://mvr.gov.mk/mk-MK/legislativa/zakoni" target="_blank" rel="noopener">mvr.gov.mk/mk-MK/legislativa/zakoni</a>).
+      </p>
+      <p>
+        <strong>Contact:</strong> <a href="mailto:kirepp@gmail.com">kirepp@gmail.com</a> / <a href="mailto:stefanmitanoskiii@gmail.com">stefanmitanoskiii@gmail.com</a>
+      </p>
+    </section>
+
+    <a href="./index.html" class="back-link">← Назад во Прирачник</a>
+
+    <p class="meta">Прирачник • 100% локална офлајн апликација • Независен информативен прирачник</p>
+  </div>
+</body>
+</html>
