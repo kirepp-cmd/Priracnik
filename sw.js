@@ -2,8 +2,8 @@
    Service Worker — 100% Offline Cache-First Strategy
    ========================================================================== */
 
-const APP_CACHE_VERSION = 'v2026-52';
-const APP_BUILD_DATE = '25-Dec-2026';
+const APP_CACHE_VERSION = 'v2026-62';
+const APP_BUILD_DATE = '26-Dec-2026';
 const CACHE_NAME = `potsetnik-mvr-${APP_CACHE_VERSION}`;
 const PDF_CACHE_NAME = 'potsetnik-mvr-pdfs-v2';
 const SIGN_IMG_CACHE = 'potsetnik-mvr-znaci-img-v4';
@@ -13,6 +13,7 @@ const ASSETS = [
   './privacy.html',
   './styles.css',
   './app.js',
+  './beleski.js',
   './manifest.json',
   './data/potsetnik-db.js',
   './data/advanced-db.js',
@@ -132,6 +133,24 @@ self.addEventListener('activate', (event) => {
   );
 });
 
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+      for (const client of clients) {
+        if ('focus' in client) {
+          client.focus();
+          client.postMessage({ type: 'OPEN_REMINDERS_TAB' });
+          return;
+        }
+      }
+      if (self.clients.openWindow) {
+        return self.clients.openWindow('./index.html#beleski');
+      }
+    })
+  );
+});
+
 self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'GET_SW_VERSION' && event.source) {
     event.source.postMessage({
@@ -178,6 +197,24 @@ self.addEventListener('fetch', (event) => {
           return response;
         })
         .catch(() => (isPdf ? new Response('PDF не е зачуван офлајн.', { status: 503 }) : caches.match('./index.html')));
+    })
+  );
+});
+
+self.addEventListener('notificationclick', (event) => {
+  event.notification.close();
+  event.waitUntil(
+    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
+      for (const client of clients) {
+        if ('focus' in client) {
+          client.focus();
+          client.postMessage({ type: 'OPEN_REMINDERS_TAB' });
+          return;
+        }
+      }
+      if (self.clients.openWindow) {
+        return self.clients.openWindow('./index.html#beleski');
+      }
     })
   );
 });

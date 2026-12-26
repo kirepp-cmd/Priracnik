@@ -29,6 +29,13 @@
   const STORAGE_SCHEME = 'color-scheme';
   const STORAGE_VIEW = 'potsetnik_view_v1';
   const STORAGE_ADV_VIEW = 'potsetnik_adv_view_v1';
+  const STORAGE_HOME_VIEW = 'priracnik_home_view_v1';
+  const HOME_VIEW_MODES = [
+    { id: 'expanded', label: 'Проширени картички' },
+    { id: 'compact',  label: 'Картички (без опис)' },
+    { id: 'list',     label: 'Листа' },
+    { id: 'icons',    label: 'Големи икони' }
+  ];
   const EUR_TO_MKD = 61.6;
 
   function loadFavSet(storageKey) {
@@ -283,7 +290,9 @@
     pagePostapka: document.getElementById('pagePostapka'),
     pagePravilnici: document.getElementById('pagePravilnici'),
     pageZnaci: document.getElementById('pageZnaci'),
+    pageBeleski: document.getElementById('pageBeleski'),
     pageAbout: document.getElementById('pageAbout'),
+    btnHomeLayoutToggle: document.getElementById('btnHomeLayoutToggle'),
     bottomNav: document.getElementById('bottomNav'),
     homeStatTotal: document.getElementById('homeStatTotal'),
     homeStatLaws: document.getElementById('homeStatLaws'),
@@ -2091,6 +2100,7 @@
     postapka: dom.pagePostapka,
     pravilnici: dom.pagePravilnici,
     znaci: dom.pageZnaci,
+    beleski: dom.pageBeleski,
     zanas: dom.pageAbout
   };
 
@@ -2108,7 +2118,7 @@
     }
   }
 
-  function navigateToPage(pageName, updateHash = true) {
+  function navigateToPage(pageName, updateHash = true, forcedBeleskiTab = '') {
     const target = PAGES[pageName] ? pageName : 'home';
     state.activePage = target;
 
@@ -2155,6 +2165,9 @@
       autoCacheAllSignImages(true);
       autoCacheAllPdfsOnStartup(true);
     }
+    if (target === 'beleski' && window.PRIRACNIK_BELESKI) {
+      window.PRIRACNIK_BELESKI.onEnter(forcedBeleskiTab);
+    }
 
     updateHomeFavLabel();
     window.scrollTo({ top: 0, behavior: 'auto' });
@@ -2164,7 +2177,7 @@
   function resolveInitialPage() {
     const h = (location.hash || '').replace(/^#/, '').toLowerCase();
     if (h === 'izrazi') return 'postapka';
-    if (h === 'potsetnik' || h === 'napreden' || h === 'postapka' || h === 'pravilnici' || h === 'znaci' || h === 'zanas' || h === 'home') {
+    if (h === 'potsetnik' || h === 'napreden' || h === 'postapka' || h === 'pravilnici' || h === 'znaci' || h === 'beleski' || h === 'zanas' || h === 'home') {
       return h;
     }
     return 'home';
@@ -2299,7 +2312,7 @@
     } catch {}
   }
 
-  let swVersionInfo = { version: 'v2026-52', buildDate: '25-Dec-2026' };
+  let swVersionInfo = { version: 'v2026-62', buildDate: '26-Dec-2026' };
 
   function renderAboutVersion() {
     if (!dom.aboutVersion) return;
@@ -4236,7 +4249,7 @@
 
     const navTrigger = e.target.closest('[data-go-page]');
     if (navTrigger) {
-      navigateToPage(navTrigger.dataset.goPage, true);
+      navigateToPage(navTrigger.dataset.goPage, true, navTrigger.dataset.goBtab || '');
       return;
     }
 
@@ -4309,8 +4322,44 @@
   });
 
   // ------------------------------------------------------------------------
+  // 13B. Home 4-Mode Layout Switcher (expanded -> compact -> list -> icons)
+  // ------------------------------------------------------------------------
+  let currentHomeView = (() => {
+    try {
+      const saved = localStorage.getItem(STORAGE_HOME_VIEW);
+      if (HOME_VIEW_MODES.some((m) => m.id === saved)) return saved;
+    } catch {}
+    return 'expanded';
+  })();
+
+  function applyHomeView(mode, notify = false) {
+    const meta = HOME_VIEW_MODES.find((m) => m.id === mode) || HOME_VIEW_MODES[0];
+    currentHomeView = meta.id;
+    document.documentElement.setAttribute('data-home-view', meta.id);
+    try { localStorage.setItem(STORAGE_HOME_VIEW, meta.id); } catch {}
+
+    if (dom.btnHomeLayoutToggle) {
+      dom.btnHomeLayoutToggle.title = `Приказ: ${meta.label} (кликни за промена)`;
+      dom.btnHomeLayoutToggle.setAttribute('aria-label', `Приказ: ${meta.label}. Кликни за друг приказ.`);
+      for (const sp of dom.btnHomeLayoutToggle.querySelectorAll('.hv-icon')) {
+        sp.hidden = !sp.classList.contains(`hv-icon-${meta.id}`);
+      }
+    }
+    if (notify) showToast(`Приказ: ${meta.label}`);
+  }
+
+  if (dom.btnHomeLayoutToggle) {
+    dom.btnHomeLayoutToggle.addEventListener('click', () => {
+      const idx = HOME_VIEW_MODES.findIndex((m) => m.id === currentHomeView);
+      const next = HOME_VIEW_MODES[(idx + 1) % HOME_VIEW_MODES.length];
+      applyHomeView(next.id, true);
+    });
+  }
+
+  // ------------------------------------------------------------------------
   // 14. Init
   // ------------------------------------------------------------------------
+  applyHomeView(currentHomeView, false);
   applyFontSize();
   applyDocFontSize();
   populateStats();
