@@ -453,10 +453,14 @@
     catDialog: document.getElementById('catDialog'),
     catDialogBody: document.getElementById('catDialogBody'),
 
-    // About Page elements
+    // About & Home Install elements
     infoStatsGrid: document.getElementById('infoStatsGrid'),
     idbStatusNote: document.getElementById('idbStatusNote'),
     btnInstallPwa: document.getElementById('btnInstallPwa'),
+    btnHomeInstallPwa: document.getElementById('btnHomeInstallPwa'),
+    installHelpDialog: document.getElementById('installHelpDialog'),
+    installHelpSubtitle: document.getElementById('installHelpSubtitle'),
+    installHelpSteps: document.getElementById('installHelpSteps'),
 
     toast: document.getElementById('toast')
   };
@@ -2312,7 +2316,7 @@
     } catch {}
   }
 
-  let swVersionInfo = { version: 'v2026-64', buildDate: '28-Dec-2026' };
+  let swVersionInfo = { version: 'v2026-68', buildDate: '28-Dec-2026' };
 
   function renderAboutVersion() {
     if (!dom.aboutVersion) return;
@@ -2370,24 +2374,142 @@
     }
   }
 
-  // Android Chrome install prompt capture
+  // PWA Install detection & Compact Header/About Install Button
   let deferredInstallPrompt = null;
+  let relatedAppInstalled = false;
+
+  function isPwaInstalled() {
+    try {
+      if (relatedAppInstalled) return true;
+      if (window.matchMedia && (
+        window.matchMedia('(display-mode: standalone)').matches ||
+        window.matchMedia('(display-mode: fullscreen)').matches ||
+        window.matchMedia('(display-mode: minimal-ui)').matches
+      )) return true;
+      if (window.navigator && window.navigator.standalone === true) return true;
+      if (document.referrer && document.referrer.startsWith('android-app://')) return true;
+    } catch {}
+    return false;
+  }
+
+  function isIosDevice() {
+    try {
+      const ua = navigator.userAgent || '';
+      return /iPad|iPhone|iPod/.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
+    } catch {
+      return false;
+    }
+  }
+
+  function syncInstallUi() {
+    const installed = isPwaInstalled();
+    if (dom.btnHomeInstallPwa) {
+      dom.btnHomeInstallPwa.hidden = installed;
+    }
+    if (dom.btnInstallPwa) {
+      dom.btnInstallPwa.hidden = installed || !deferredInstallPrompt;
+    }
+  }
+
+  function openInstallHelpDialog() {
+    if (!dom.installHelpDialog || !dom.installHelpSteps) {
+      window.location.href = 'install-guide.html';
+      return;
+    }
+    const ios = isIosDevice();
+    if (dom.installHelpSubtitle) {
+      dom.installHelpSubtitle.textContent = ios
+        ? 'На iPhone / iPad (Safari) следете ги овие 3 чекори:'
+        : 'На Android (Chrome / Samsung Internet) следете ги овие 3 чекори:';
+    }
+    const steps = ios
+      ? [
+          'Отворете ја страната во <strong>Safari</strong>.',
+          'Притиснете на копчето <strong>Сподели (Share)</strong> на дното на екранот.',
+          'Изберете <strong>„Додај на почетниот екран“ (Add to Home Screen)</strong> и потврдете со <strong>Додај</strong>.'
+        ]
+      : [
+          'Отворете ја страната во <strong>Google Chrome</strong> (преку <strong>https://</strong>).',
+          'Притиснете на менито <strong>⋮</strong> (горе десно).',
+          'Изберете <strong>„Инсталирај апликација“</strong> или <strong>„Додај на почетен екран“ → „Инсталирај“</strong>.'
+        ];
+    dom.installHelpSteps.innerHTML = steps.map((s) => `<li>${s}</li>`).join('');
+    if (typeof dom.installHelpDialog.showModal === 'function') {
+      dom.installHelpDialog.showModal();
+    } else {
+      dom.installHelpDialog.setAttribute('open', '');
+    }
+  }
+
+  async function triggerPwaInstall() {
+    if (isPwaInstalled()) {
+      syncInstallUi();
+      showToast('Апликацијата е веќе инсталирана');
+      return;
+    }
+    if (deferredInstallPrompt) {
+      const promptEvent = deferredInstallPrompt;
+      deferredInstallPrompt = null;
+      try {
+        promptEvent.prompt();
+        const choice = await promptEvent.userChoice;
+        if (choice && choice.outcome === 'accepted') {
+          showToast('Апликацијата се инсталира...');
+          if (dom.btnHomeInstallPwa) dom.btnHomeInstallPwa.hidden = true;
+          if (dom.btnInstallPwa) dom.btnInstallPwa.hidden = true;
+        } else {
+          syncInstallUi();
+        }
+      } catch {
+        openInstallHelpDialog();
+      }
+      return;
+    }
+    openInstallHelpDialog();
+  }
+
   window.addEventListener('beforeinstallprompt', (e) => {
     e.preventDefault();
     deferredInstallPrompt = e;
-    dom.btnInstallPwa.hidden = false;
+    syncInstallUi();
   });
 
-  dom.btnInstallPwa.addEventListener('click', async () => {
-    if (!deferredInstallPrompt) return;
-    deferredInstallPrompt.prompt();
-    await deferredInstallPrompt.userChoice;
-    deferredInstallPrompt = null;
-    dom.btnInstallPwa.hidden = true;
-  });
+  if (dom.btnInstallPwa) {
+    dom.btnInstallPwa.addEventListener('click', triggerPwaInstall);
+  }
+  if (dom.btnHomeInstallPwa) {
+    dom.btnHomeInstallPwa.addEventListener('click', triggerPwaInstall);
+  }
+
+  // Listen for standalone display-mode change (when installed)
+  try {
+    const standaloneMq = window.matchMedia && window.matchMedia('(display-mode: standalone)');
+    if (standaloneMq && typeof standaloneMq.addEventListener === 'function') {
+      standaloneMq.addEventListener('change', syncInstallUi);
+    }
+  } catch {}
+
+  // Check if related TWA / installed app already exists on device
+  try {
+    if ('getInstalledRelatedApps' in navigator && typeof navigator.getInstalledRelatedApps === 'function') {
+      navigator.getInstalledRelatedApps().then((apps) => {
+        if (Array.isArray(apps) && apps.length > 0) {
+          relatedAppInstalled = true;
+          syncInstallUi();
+        }
+      }).catch(() => {});
+    }
+  } catch {}
+
+  // Initial visibility sync on startup
+  syncInstallUi();
 
   // Automatically trigger full offline download (all 309 sign images + all 5 PDFs) upon PWA install
   window.addEventListener('appinstalled', () => {
+    relatedAppInstalled = true;
+    deferredInstallPrompt = null;
+    syncInstallUi();
+    showToast('Прирачник е успешно инсталиран!');
     triggerSwFullPrecache();
     autoCacheAllSignImages(true);
     autoCacheAllPdfsOnStartup(true);
