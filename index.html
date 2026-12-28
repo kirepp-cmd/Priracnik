@@ -1549,7 +1549,7 @@
             <img src="icons/icon-192.png" alt="" class="about-shield-img" width="68" height="68">
           </div>
           <h2>Прирачник</h2>
-          <p class="about-version" id="aboutVersion">Верзија 2026.7 • v2026-62 (26-Dec-2026) • Локална офлајн PWA апликација</p>
+          <p class="about-version" id="aboutVersion">Верзија 2026.7 • v2026-63 (28-Dec-2026) • Локална офлајн PWA апликација</p>
           <p class="about-lead">
             Мобилната веб апликација е наменета за брза и ефикасна теренска работа на полициските службеници. Истиот овозможува моментално пребарување на најважните прекршоци, глоби и санкции прикажано во евра и приближна денарска вредност. Мерките на забрана и директен увид во оригиналниот текст на законите. Оваа апликација е независен информативен прирачник и не е официјална апликација на МВР или друга државна институција. Апликацијата не користи, не собира и не презема никакви лични податоци од корисниците и работи целосно офлајн на уредот.
           </p>
@@ -1625,27 +1625,35 @@
           </ul>
         </section>
 
-        <!-- Installation Guides -->
+        <!-- Combined Installation Guide Block (iPhone & Android + Detailed Illustrated Guide) -->
         <section class="info-card">
-          <h2>Инсталација на iPhone (iOS Safari)</h2>
+          <h2>Инсталација на мобилен (iPhone и Android)</h2>
+
+          <h3 class="install-subhead">Инсталација на iPhone (iOS Safari)</h3>
           <ol class="install-steps">
             <li>Отворете ја апликацијата во <strong>Safari</strong>.</li>
             <li>Притиснете на копчето <strong>Сподели (Share)</strong> на дното на екранот.</li>
             <li>Изберете <strong>„Додај на почетниот екран“ (Add to Home Screen)</strong>.</li>
             <li>Апликацијата ќе се отвора на цел екран како мобилна апликација и ќе работи целосно офлајн.</li>
           </ol>
-        </section>
 
-        <section class="info-card">
-          <h2>Инсталација на Android (Chrome)</h2>
+          <hr class="install-divider">
+
+          <h3 class="install-subhead">Инсталација на Android (Chrome)</h3>
           <ol class="install-steps">
             <li>Отворете ја апликацијата во <strong>Google Chrome</strong>.</li>
             <li>Притиснете на менито <strong>⋮</strong> (горе десно) или банерот за инсталација.</li>
             <li>Изберете <strong>„Инсталирај апликација“</strong> или <strong>„Додај на почетен екран“</strong>.</li>
           </ol>
-          <button type="button" class="btn-primary full-width" id="btnInstallPwa" hidden>
-            Инсталирај на уред
-          </button>
+
+          <div class="install-card-actions">
+            <button type="button" class="btn-primary full-width" id="btnInstallPwa" hidden>
+              Инсталирај на уред
+            </button>
+            <a href="install-guide.html" class="btn-secondary full-width install-guide-btn">
+              📖 Додатни информации — Детален водич со слики →
+            </a>
+          </div>
         </section>
 
         <!-- Search Tips -->
