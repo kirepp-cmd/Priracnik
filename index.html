@@ -7,6 +7,14 @@
   <meta name="format-detection" content="telephone=no">
   <script>
     try {
+      if (
+        location.protocol === 'http:' &&
+        location.hostname !== 'localhost' &&
+        location.hostname !== '127.0.0.1' &&
+        !/^(10\.|192\.168\.|172\.(1[6-9]|2\d|3[01])\.)/.test(location.hostname)
+      ) {
+        location.replace('https://' + location.host + location.pathname + location.search + location.hash);
+      }
       var savedScheme = localStorage.getItem('color-scheme');
       if (savedScheme === 'light' || savedScheme === 'dark') {
         document.querySelector('meta[name="color-scheme"]').content = savedScheme;
@@ -1549,7 +1557,7 @@
             <img src="icons/icon-192.png" alt="" class="about-shield-img" width="68" height="68">
           </div>
           <h2>Прирачник</h2>
-          <p class="about-version" id="aboutVersion">Верзија 2026.7 • v2026-63 (28-Dec-2026) • Локална офлајн PWA апликација</p>
+          <p class="about-version" id="aboutVersion">Верзија 2026.7 • v2026-64 (28-Dec-2026) • Локална офлајн PWA апликација</p>
           <p class="about-lead">
             Мобилната веб апликација е наменета за брза и ефикасна теренска работа на полициските службеници. Истиот овозможува моментално пребарување на најважните прекршоци, глоби и санкции прикажано во евра и приближна денарска вредност. Мерките на забрана и директен увид во оригиналниот текст на законите. Оваа апликација е независен информативен прирачник и не е официјална апликација на МВР или друга државна институција. Апликацијата не користи, не собира и не презема никакви лични податоци од корисниците и работи целосно офлајн на уредот.
           </p>

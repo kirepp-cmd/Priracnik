@@ -1,9 +1,10 @@
 {
+  "id": "./",
   "name": "Прирачник — ЗБСП • ЗВ • ЗЛК",
   "short_name": "Прирачник",
   "description": "Локален офлајн прирачник за сообраќајна полиција со оригинален текст од ЗБСП, Закон за возила, ЗЛК, ЗППЈРМ и КЗ.",
   "lang": "mk",
-  "start_url": "./index.html",
+  "start_url": "./",
   "scope": "./",
   "display": "standalone",
   "orientation": "portrait-primary",
