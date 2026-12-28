@@ -2,7 +2,7 @@
    Service Worker — 100% Offline Cache-First Strategy
    ========================================================================== */
 
-const APP_CACHE_VERSION = 'v2026-63';
+const APP_CACHE_VERSION = 'v2026-64';
 const APP_BUILD_DATE = '28-Dec-2026';
 const CACHE_NAME = `potsetnik-mvr-${APP_CACHE_VERSION}`;
 const PDF_CACHE_NAME = 'potsetnik-mvr-pdfs-v2';
@@ -99,15 +99,26 @@ async function precachePdfsIfMissing() {
   } catch (e) {}
 }
 
+async function precacheCoreAssets() {
+  const cache = await caches.open(CACHE_NAME);
+  // Resilient per-asset caching so a single slow or interrupted request never blocks SW install
+  await Promise.allSettled(
+    ASSETS.map(async (url) => {
+      try {
+        const resp = await fetch(url, { cache: 'reload' });
+        if (resp && resp.ok) {
+          await cache.put(url, resp);
+        }
+      } catch (e) {}
+    })
+  );
+}
+
 self.addEventListener('install', (event) => {
+  // Fast install (< 1s): only precache lightweight core app shell so Android Chrome PWA / WebAPK install never times out.
+  // Heavy assets (309 sign images + 5 PDFs = ~29 MB) are cached automatically in the background after activation.
   event.waitUntil(
-    caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(ASSETS))
-      .then(() => Promise.all([
-        precacheSignImagesIfMissing(),
-        precachePdfsIfMissing()
-      ]))
-      .then(() => self.skipWaiting())
+    precacheCoreAssets().then(() => self.skipWaiting())
   );
 });
 
@@ -197,25 +208,11 @@ self.addEventListener('fetch', (event) => {
           }
           return response;
         })
-        .catch(() => (isPdf ? new Response('PDF не е зачуван офлајн.', { status: 503 }) : caches.match('./index.html')));
-    })
-  );
-});
-
-self.addEventListener('notificationclick', (event) => {
-  event.notification.close();
-  event.waitUntil(
-    self.clients.matchAll({ type: 'window', includeUncontrolled: true }).then((clients) => {
-      for (const client of clients) {
-        if ('focus' in client) {
-          client.focus();
-          client.postMessage({ type: 'OPEN_REMINDERS_TAB' });
-          return;
-        }
-      }
-      if (self.clients.openWindow) {
-        return self.clients.openWindow('./index.html#beleski');
-      }
+        .catch(() => {
+          if (isPdf) return new Response('PDF не е зачуван офлајн.', { status: 503 });
+          if (event.request.mode === 'navigate') return caches.match('./index.html');
+          return new Response('', { status: 503 });
+        });
     })
   );
 });

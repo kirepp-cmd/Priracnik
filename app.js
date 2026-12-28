@@ -2312,7 +2312,7 @@
     } catch {}
   }
 
-  let swVersionInfo = { version: 'v2026-63', buildDate: '28-Dec-2026' };
+  let swVersionInfo = { version: 'v2026-64', buildDate: '28-Dec-2026' };
 
   function renderAboutVersion() {
     if (!dom.aboutVersion) return;
@@ -4367,6 +4367,17 @@
   navigateToPage(resolveInitialPage(), false);
   syncToIndexedDB();
   registerServiceWorker();
-  autoCacheAllPdfsOnStartup();
-  autoCacheAllSignImages();
+  // Defer heavy background offline precaching (309 sign images + 5 PDFs) briefly so initial load,
+  // Service Worker activation, and Android Chrome PWA installation are never blocked by bandwidth contention.
+  const scheduleHeavyOfflinePrecache = () => {
+    setTimeout(() => {
+      autoCacheAllSignImages();
+      autoCacheAllPdfsOnStartup();
+    }, 3000);
+  };
+  if (document.readyState === 'complete') {
+    scheduleHeavyOfflinePrecache();
+  } else {
+    window.addEventListener('load', scheduleHeavyOfflinePrecache, { once: true });
+  }
 })();
