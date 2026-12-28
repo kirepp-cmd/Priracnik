@@ -2312,7 +2312,7 @@
     } catch {}
   }
 
-  let swVersionInfo = { version: 'v2026-62', buildDate: '26-Dec-2026' };
+  let swVersionInfo = { version: 'v2026-63', buildDate: '28-Dec-2026' };
 
   function renderAboutVersion() {
     if (!dom.aboutVersion) return;

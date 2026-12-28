@@ -1,0 +1,700 @@
+<!DOCTYPE html>
+<html lang="mk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="color-scheme" content="light dark">
+  <script>
+    try {
+      var savedScheme = localStorage.getItem('color-scheme');
+      if (savedScheme === 'light' || savedScheme === 'dark') {
+        document.querySelector('meta[name="color-scheme"]').content = savedScheme;
+        document.documentElement.setAttribute('data-theme', savedScheme);
+      }
+    } catch (e) {}
+  </script>
+  <title>Водич за инсталација — Прирачник (iPhone &amp; Android)</title>
+  <link rel="icon" type="image/png" sizes="64x64" href="icons/favicon-64.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="icons/apple-touch-icon.png">
+  <style>
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-elev: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbe3ee;
+      --header-bg: linear-gradient(135deg, #0b1e42 0%, #133163 100%);
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --ios-accent: #0284c7;
+      --ios-soft: #e0f2fe;
+      --and-accent: #16a34a;
+      --and-soft: #dcfce7;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-text: #92400e;
+      --shadow-sm: 0 2px 8px rgba(15, 23, 42, 0.06);
+      --safe-top: env(safe-area-inset-top, 0px);
+      --safe-bottom: env(safe-area-inset-bottom, 0px);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #0b1120;
+        --surface: #111a2e;
+        --surface-elev: #17233c;
+        --text: #f1f5f9;
+        --muted: #94a3b8;
+        --border: #23314d;
+        --primary: #60a5fa;
+        --primary-soft: rgba(59, 130, 246, 0.16);
+        --ios-accent: #38bdf8;
+        --ios-soft: rgba(56, 189, 248, 0.16);
+        --and-accent: #4ade80;
+        --and-soft: rgba(34, 197, 94, 0.16);
+        --warn-bg: rgba(245, 158, 11, 0.14);
+        --warn-border: rgba(251, 191, 36, 0.42);
+        --warn-text: #fde68a;
+        --shadow-sm: 0 2px 10px rgba(0, 0, 0, 0.32);
+      }
+    }
+    html[data-theme="light"] {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-elev: #f8fafc;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #dbe3ee;
+      --primary: #1d4ed8;
+      --primary-soft: #eff6ff;
+      --ios-accent: #0284c7;
+      --ios-soft: #e0f2fe;
+      --and-accent: #16a34a;
+      --and-soft: #dcfce7;
+      --warn-bg: #fffbeb;
+      --warn-border: #fcd34d;
+      --warn-text: #92400e;
+    }
+    html[data-theme="dark"] {
+      --bg: #0b1120;
+      --surface: #111a2e;
+      --surface-elev: #17233c;
+      --text: #f1f5f9;
+      --muted: #94a3b8;
+      --border: #23314d;
+      --primary: #60a5fa;
+      --primary-soft: rgba(59, 130, 246, 0.16);
+      --ios-accent: #38bdf8;
+      --ios-soft: rgba(56, 189, 248, 0.16);
+      --and-accent: #4ade80;
+      --and-soft: rgba(34, 197, 94, 0.16);
+      --warn-bg: rgba(245, 158, 11, 0.14);
+      --warn-border: rgba(251, 191, 36, 0.42);
+      --warn-text: #fde68a;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding-bottom: calc(36px + var(--safe-bottom));
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Sticky Top Header matching Прирачник */
+    .guide-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: var(--header-bg);
+      color: #ffffff;
+      padding: calc(10px + var(--safe-top)) 14px 12px;
+      box-shadow: 0 4px 16px rgba(2, 6, 23, 0.28);
+    }
+    .guide-header-inner {
+      max-width: 760px;
+      margin: 0 auto;
+    }
+    .header-row {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+    }
+    .back-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+    .header-app-icon {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+      flex-shrink: 0;
+    }
+    .header-titles {
+      min-width: 0;
+      flex: 1;
+    }
+    .header-titles h1 {
+      margin: 0;
+      font-size: 1.04rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .header-titles p {
+      margin: 2px 0 0;
+      font-size: 0.74rem;
+      color: rgba(226, 232, 240, 0.85);
+    }
+
+    /* Platform Switcher Tabs */
+    .platform-tabs {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 4px;
+      background: rgba(15, 23, 42, 0.42);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      border-radius: 11px;
+      padding: 3px;
+    }
+    .ptab {
+      border: 0;
+      background: transparent;
+      color: rgba(241, 245, 249, 0.85);
+      font: inherit;
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 7px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .ptab.is-active {
+      background: #ffffff;
+      color: #0f172a;
+      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.18);
+    }
+
+    /* Main Container */
+    .wrap {
+      max-width: 760px;
+      margin: 0 auto;
+      padding: 14px 12px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    /* Alert Tip Box */
+    .tip-banner {
+      background: var(--warn-bg);
+      border: 1px solid var(--warn-border);
+      color: var(--warn-text);
+      border-radius: 14px;
+      padding: 12px 14px;
+      font-size: 0.85rem;
+      line-height: 1.45;
+    }
+    .tip-banner strong { display: block; margin-bottom: 3px; font-size: 0.9rem; }
+
+    /* Section Header */
+    .platform-section {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+    .platform-section[hidden] {
+      display: none !important;
+    }
+    .sec-banner {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 14px 15px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1.5px solid var(--border);
+      box-shadow: var(--shadow-sm);
+    }
+    .sec-banner.sec-ios { border-left: 5px solid var(--ios-accent); }
+    .sec-banner.sec-android { border-left: 5px solid var(--and-accent); }
+    .sec-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      font-size: 1.4rem;
+    }
+    .sec-ios .sec-icon { background: var(--ios-soft); color: var(--ios-accent); }
+    .sec-android .sec-icon { background: var(--and-soft); color: var(--and-accent); }
+    .sec-banner h2 {
+      margin: 0;
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.25;
+    }
+    .sec-banner p {
+      margin: 2px 0 0;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    /* Step Cards */
+    .steps-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    @media (min-width: 640px) {
+      .steps-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+    .step-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 14px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .step-head {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+    }
+    .step-num {
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+      font-size: 0.88rem;
+      font-weight: 800;
+      flex-shrink: 0;
+      color: #ffffff;
+    }
+    .sec-ios .step-num { background: var(--ios-accent); }
+    .sec-android .step-num { background: var(--and-accent); }
+    .step-title {
+      margin: 0;
+      font-size: 0.95rem;
+      font-weight: 800;
+      line-height: 1.3;
+    }
+    .step-desc {
+      margin: 3px 0 0;
+      font-size: 0.83rem;
+      color: var(--muted);
+      line-height: 1.42;
+    }
+
+    /* Visual Phone Illustration Frame */
+    .step-figure {
+      margin: 0;
+      background: var(--surface-elev);
+      border: 1px solid var(--border);
+      border-radius: 13px;
+      padding: 10px;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+    }
+    .step-figure svg {
+      width: 100%;
+      max-width: 280px;
+      height: auto;
+      display: block;
+    }
+
+    /* FAQ / Offline Info Card */
+    .faq-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 16px;
+      box-shadow: var(--shadow-sm);
+    }
+    .faq-card h2 {
+      margin: 0 0 10px;
+      font-size: 1rem;
+      font-weight: 800;
+    }
+    .faq-list {
+      margin: 0;
+      padding-left: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      font-size: 0.86rem;
+      color: var(--muted);
+    }
+    .faq-list strong { color: var(--text); }
+
+    /* Bottom Return Button */
+    .return-wrap {
+      display: flex;
+      justify-content: center;
+      margin-top: 4px;
+    }
+    .return-btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      width: 100%;
+      max-width: 360px;
+      padding: 13px 18px;
+      border-radius: 13px;
+      background: var(--primary);
+      color: #ffffff;
+      font-size: 0.94rem;
+      font-weight: 800;
+      text-decoration: none;
+      box-shadow: var(--shadow-sm);
+    }
+  </style>
+</head>
+<body>
+  <header class="guide-header">
+    <div class="guide-header-inner">
+      <div class="header-row">
+        <a href="index.html#zanas" class="back-btn" aria-label="Назад во Прирачник" title="Назад во Прирачник">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <polyline points="15 18 9 12 15 6"/>
+          </svg>
+        </a>
+        <img src="icons/icon-192.png" alt="" class="header-app-icon" width="34" height="34">
+        <div class="header-titles">
+          <h1>Водич за инсталација (PWA)</h1>
+          <p>Чекор по чекор со слики • iPhone &amp; Android • 100% Офлајн</p>
+        </div>
+      </div>
+
+      <nav class="platform-tabs" id="platformTabs" aria-label="Избери уред">
+        <button type="button" class="ptab is-active" data-filter="all" aria-pressed="true">Сите уреди</button>
+        <button type="button" class="ptab" data-filter="ios" aria-pressed="false">iPhone (iOS)</button>
+        <button type="button" class="ptab" data-filter="android" aria-pressed="false">Android</button>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <div class="tip-banner">
+      <strong>💡 Важно пред инсталација (ако линкот ви стигнал на Viber / WhatsApp / Messenger):</strong>
+      Ако ја отворите страницата внатре во Viber или Messenger, прво притиснете на менито горе/долу десно и изберете <strong>„Отвори во Safari“</strong> (за iPhone) или <strong>„Отвори во Chrome“</strong> (за Android), па потоа следете ги чекорите подолу.
+    </div>
+
+    <!-- ================================================================
+         SECTION 1: iPhone (iOS Safari)
+         ================================================================ -->
+    <section class="platform-section sec-ios" id="secIos" data-platform="ios">
+      <div class="sec-banner sec-ios">
+        <div class="sec-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor">
+            <path d="M18.71 19.5c-.83 1.24-1.71 2.45-3.05 2.47-1.34.03-1.77-.79-3.29-.79-1.53 0-2 .77-3.27.82-1.31.05-2.3-1.32-3.14-2.53C4.25 17 2.94 12.45 4.7 9.39c.87-1.52 2.43-2.48 4.12-2.51 1.28-.02 2.5.87 3.29.87.78 0 2.26-1.07 3.81-.91.65.03 2.47.26 3.64 1.98-.09.06-2.17 1.28-2.15 3.81.03 3.02 2.65 4.03 2.68 4.04-.03.07-.42 1.44-1.38 2.83M13 3.5c.73-.83 1.94-1.46 2.94-1.5.13 1.17-.34 2.35-1.04 3.19-.69.85-1.83 1.51-2.95 1.42-.15-1.15.41-2.35 1.05-3.11z"/>
+          </svg>
+        </div>
+        <div>
+          <h2>Инсталација на iPhone (iOS Safari)</h2>
+          <p>4 едноставни чекори • Работи без App Store и 100% без интернет</p>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <!-- iOS Step 1 -->
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">1</span>
+            <div>
+              <h3 class="step-title">Отворете ја апликацијата во Safari</h3>
+              <p class="step-desc">На iPhone инсталацијата на почетниот екран се прави преку вградениот прелистувач <strong>Safari</strong> (сината компас-икона).</p>
+            </div>
+          </div>
+          <figure class="step-figure" aria-label="Илустрација: Отворање на Прирачник во iOS Safari">
+            <svg viewBox="0 0 260 155" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="6" width="244" height="143" rx="20" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+              <rect x="98" y="14" width="64" height="10" rx="5" fill="#020617"/>
+              <!-- App header preview -->
+              <rect x="18" y="32" width="224" height="36" rx="10" fill="#133163"/>
+              <circle cx="38" cy="50" r="11" fill="#38bdf8" opacity="0.25"/>
+              <text x="38" y="54" text-anchor="middle" fill="#7dd3fc" font-size="11" font-weight="800">П</text>
+              <text x="58" y="54" fill="#ffffff" font-size="12" font-weight="800">Прирачник</text>
+              <!-- Content bars -->
+              <rect x="18" y="75" width="108" height="26" rx="8" fill="#1e293b"/>
+              <rect x="134" y="75" width="108" height="26" rx="8" fill="#1e293b"/>
+              <!-- Safari URL bar highlighted -->
+              <rect x="20" y="110" width="220" height="28" rx="12" fill="#1e293b" stroke="#38bdf8" stroke-width="2.2"/>
+              <circle cx="36" cy="124" r="7" fill="#0284c7"/>
+              <text x="36" y="127" text-anchor="middle" fill="#ffffff" font-size="8" font-weight="800">S</text>
+              <text x="52" y="128" fill="#e2e8f0" font-size="10.5" font-weight="700">Safari • priracnik</text>
+            </svg>
+          </figure>
+        </article>
+
+        <!-- iOS Step 2 -->
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">2</span>
+            <div>
+              <h3 class="step-title">Притиснете на копчето Сподели (Share)</h3>
+              <p class="step-desc">На самото дно на екранот во средина притиснете ја иконата <strong>Сподели</strong> (квадрат со стрелка нагоре <strong>□↑</strong>).</p>
+            </div>
+          </div>
+          <figure class="step-figure" aria-label="Илустрација: Копче Сподели (Share) на дното на Safari">
+            <svg viewBox="0 0 260 155" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="6" width="244" height="143" rx="20" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+              <rect x="20" y="20" width="220" height="58" rx="10" fill="#1e293b" opacity="0.7"/>
+              <text x="130" y="47" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-weight="700">Притиснете на иконата долу во средина</text>
+              <!-- Arrow pointing down to Share -->
+              <path d="M130 58 L130 84 M123 77 L130 85 L137 77" stroke="#f59e0b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <!-- Bottom Safari Bar -->
+              <rect x="16" y="94" width="228" height="44" rx="12" fill="#1e293b"/>
+              <text x="42" y="121" fill="#64748b" font-size="16">‹</text>
+              <text x="82" y="121" fill="#64748b" font-size="16">›</text>
+              <!-- Highlighted Share Button -->
+              <circle cx="130" cy="116" r="19" fill="#0284c7" opacity="0.28" stroke="#38bdf8" stroke-width="2.4"/>
+              <rect x="122" y="112" width="16" height="14" rx="2.5" fill="none" stroke="#ffffff" stroke-width="2"/>
+              <path d="M130 117 L130 104 M126 108 L130 104 L134 108" stroke="#ffffff" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <rect x="172" y="109" width="14" height="13" rx="2" fill="none" stroke="#64748b" stroke-width="1.8"/>
+              <rect x="210" y="109" width="13" height="13" rx="2" fill="none" stroke="#64748b" stroke-width="1.8"/>
+            </svg>
+          </figure>
+        </article>
+
+        <!-- iOS Step 3 -->
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">3</span>
+            <div>
+              <h3 class="step-title">Изберете „Додај на почетниот екран“</h3>
+              <p class="step-desc">Лизнете малку надолу низ менито, притиснете <strong>„Додај на почетниот екран“ (Add to Home Screen)</strong>, а потоа <strong>Додај (Add)</strong> горе десно.</p>
+            </div>
+          </div>
+          <figure class="step-figure" aria-label="Илустрација: Мени Add to Home Screen на iPhone">
+            <svg viewBox="0 0 260 155" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="6" width="244" height="143" rx="20" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+              <rect x="20" y="18" width="220" height="24" rx="8" fill="#1e293b"/>
+              <text x="32" y="34" fill="#94a3b8" font-size="10">Копирај (Copy)</text>
+              <rect x="20" y="48" width="220" height="24" rx="8" fill="#1e293b"/>
+              <text x="32" y="64" fill="#94a3b8" font-size="10">Додај обележувач (Bookmark)</text>
+              <!-- Highlighted Add to Home Screen row -->
+              <rect x="18" y="78" width="224" height="36" rx="10" fill="#0284c7" stroke="#7dd3fc" stroke-width="2"/>
+              <text x="30" y="94" fill="#ffffff" font-size="10.5" font-weight="800">Додај на почетниот екран</text>
+              <text x="30" y="107" fill="#e0f2fe" font-size="9">Add to Home Screen</text>
+              <rect x="212" y="86" width="20" height="20" rx="5" fill="none" stroke="#ffffff" stroke-width="2"/>
+              <path d="M222 91 L222 101 M217 96 L227 96" stroke="#ffffff" stroke-width="2" stroke-linecap="round"/>
+              <!-- Confirm Add hint -->
+              <text x="130" y="135" text-anchor="middle" fill="#fde68a" font-size="9.5" font-weight="700">Потоа кликнете „Додај / Add“ горе десно ✓</text>
+            </svg>
+          </figure>
+        </article>
+
+        <!-- iOS Step 4 -->
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">4</span>
+            <div>
+              <h3 class="step-title">Цел екран и 100% офлајн работа</h3>
+              <p class="step-desc">Иконата <strong>Прирачник</strong> ќе се појави на почетниот екран. Се отвора на цел екран како вистинска апликација и ги зачувува сите закони, PDF правилници и знаци офлајн.</p>
+            </div>
+          </div>
+          <figure class="step-figure" aria-label="Илустрација: Инсталирана икона Прирачник на почетниот екран">
+            <svg viewBox="0 0 260 155" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="6" width="244" height="143" rx="20" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+              <!-- Other dim app icons -->
+              <rect x="28" y="26" width="38" height="38" rx="10" fill="#1e293b"/>
+              <rect x="78" y="26" width="38" height="38" rx="10" fill="#1e293b"/>
+              <rect x="194" y="26" width="38" height="38" rx="10" fill="#1e293b"/>
+              <!-- Highlighted Priracnik App Icon -->
+              <rect x="128" y="22" width="52" height="52" rx="14" fill="#1d4ed8" stroke="#38bdf8" stroke-width="2.5"/>
+              <image href="icons/icon-192.png" x="132" y="26" width="44" height="44" preserveAspectRatio="xMidYMid meet"/>
+              <text x="154" y="88" text-anchor="middle" fill="#ffffff" font-size="10.5" font-weight="800">Прирачник</text>
+              <!-- Offline Ready Pill -->
+              <rect x="44" y="104" width="172" height="28" rx="14" fill="#065f46" stroke="#34d399" stroke-width="1.5"/>
+              <text x="130" y="122" text-anchor="middle" fill="#a7f3d0" font-size="10.5" font-weight="800">✓ 100% Офлајн • Цел екран</text>
+            </svg>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- ================================================================
+         SECTION 2: Android (Google Chrome)
+         ================================================================ -->
+    <section class="platform-section sec-android" id="secAndroid" data-platform="android">
+      <div class="sec-banner sec-android">
+        <div class="sec-icon" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="25" height="25" fill="currentColor">
+            <path d="M17.6 9.48l1.84-3.18c.16-.31.04-.69-.26-.85-.29-.15-.65-.06-.83.22l-1.88 3.24a11.463 11.463 0 0 0-8.94 0L5.65 5.67c-.19-.29-.55-.38-.84-.22-.3.16-.42.54-.26.85L6.4 9.48C3.3 11.25 1.28 14.44 1 18h22c-.28-3.56-2.3-6.75-5.4-8.52zM7 15.25a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5zm10 0a1.25 1.25 0 1 1 0-2.5 1.25 1.25 0 0 1 0 2.5z"/>
+          </svg>
+        </div>
+        <div>
+          <h2>Инсталација на Android (Google Chrome)</h2>
+          <p>3 брзи чекори • Samsung, Xiaomi, Pixel, Motorola и сите Android телефони</p>
+        </div>
+      </div>
+
+      <div class="steps-grid">
+        <!-- Android Step 1 -->
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">1</span>
+            <div>
+              <h3 class="step-title">Отворете ја апликацијата во Google Chrome</h3>
+              <p class="step-desc">Отворете го линкот на апликацијата во <strong>Google Chrome</strong> (или Samsung Internet) и почекајте 2–3 секунди целосно да се вчита.</p>
+            </div>
+          </div>
+          <figure class="step-figure" aria-label="Илустрација: Отворање во Google Chrome на Android">
+            <svg viewBox="0 0 260 155" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="6" width="244" height="143" rx="20" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+              <!-- Chrome top bar -->
+              <rect x="18" y="18" width="224" height="32" rx="14" fill="#1e293b" stroke="#22c55e" stroke-width="2"/>
+              <circle cx="34" cy="34" r="7" fill="#16a34a"/>
+              <text x="34" y="37" text-anchor="middle" fill="#ffffff" font-size="8" font-weight="800">C</text>
+              <text x="49" y="38" fill="#e2e8f0" font-size="10.5" font-weight="700">Google Chrome • Прирачник</text>
+              <!-- Page content preview -->
+              <rect x="18" y="58" width="224" height="36" rx="10" fill="#133163"/>
+              <text x="34" y="80" fill="#ffffff" font-size="12" font-weight="800">Прирачник — ЗБСП • ЗВ • ЗЛК</text>
+              <rect x="18" y="102" width="108" height="34" rx="9" fill="#1e293b"/>
+              <rect x="134" y="102" width="108" height="34" rx="9" fill="#1e293b"/>
+            </svg>
+          </figure>
+        </article>
+
+        <!-- Android Step 2 -->
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">2</span>
+            <div>
+              <h3 class="step-title">Притиснете на менито ⋮ (горе десно)</h3>
+              <p class="step-desc">Притиснете на трите точки <strong>⋮</strong> во горниот десен агол на Chrome (или директно на банерот/копчето <strong>„Инсталирај на уред“</strong> ако се појави).</p>
+            </div>
+          </div>
+          <figure class="step-figure" aria-label="Илустрација: Мени со три точки во Chrome горе десно">
+            <svg viewBox="0 0 260 155" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="6" width="244" height="143" rx="20" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+              <!-- Chrome top bar -->
+              <rect x="18" y="18" width="224" height="34" rx="12" fill="#1e293b"/>
+              <rect x="28" y="25" width="150" height="20" rx="10" fill="#0f172a"/>
+              <text x="40" y="39" fill="#94a3b8" font-size="9.5">https://...priracnik</text>
+              <rect x="186" y="27" width="16" height="16" rx="4" fill="none" stroke="#64748b" stroke-width="1.6"/>
+              <text x="194" y="38" text-anchor="middle" fill="#64748b" font-size="8.5">1</text>
+              <!-- Highlighted 3-dots menu -->
+              <circle cx="224" cy="35" r="15" fill="#16a34a" opacity="0.28" stroke="#4ade80" stroke-width="2.4"/>
+              <circle cx="224" cy="29" r="2.2" fill="#ffffff"/>
+              <circle cx="224" cy="35" r="2.2" fill="#ffffff"/>
+              <circle cx="224" cy="41" r="2.2" fill="#ffffff"/>
+              <!-- Arrow pointing up-right to 3 dots -->
+              <path d="M180 86 L216 54 M206 54 L216 54 L215 64" stroke="#f59e0b" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round"/>
+              <text x="115" y="96" text-anchor="middle" fill="#fde68a" font-size="10.5" font-weight="800">Кликнете на ⋮ горе десно</text>
+              <rect x="34" y="110" width="192" height="24" rx="8" fill="#1e293b"/>
+              <text x="130" y="126" text-anchor="middle" fill="#94a3b8" font-size="9">или во „За нас“ → Инсталирај на уред</text>
+            </svg>
+          </figure>
+        </article>
+
+        <!-- Android Step 3 -->
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">3</span>
+            <div>
+              <h3 class="step-title">Изберете „Инсталирај апликација“</h3>
+              <p class="step-desc">Во менито кликнете <strong>„Инсталирај апликација“ (Install app)</strong> или <strong>„Додај на почетен екран“ (Add to Home screen)</strong> и потврдете со <strong>Инсталирај</strong>.</p>
+            </div>
+          </div>
+          <figure class="step-figure" aria-label="Илустрација: Опција Инсталирај апликација во Android Chrome">
+            <svg viewBox="0 0 260 155" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="6" width="244" height="143" rx="20" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+              <!-- Dropdown menu mockup -->
+              <rect x="46" y="16" width="192" height="122" rx="12" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+              <text x="60" y="36" fill="#94a3b8" font-size="9.5">Нова картичка (New tab)</text>
+              <text x="60" y="54" fill="#94a3b8" font-size="9.5">Сподели (Share...)</text>
+              <!-- Highlighted Install app item -->
+              <rect x="52" y="64" width="180" height="36" rx="9" fill="#16a34a" stroke="#86efac" stroke-width="2"/>
+              <text x="64" y="80" fill="#ffffff" font-size="10.5" font-weight="800">Инсталирај апликација</text>
+              <text x="64" y="93" fill="#dcfce7" font-size="8.8">Add to Home screen / Install app</text>
+              <!-- Confirm hint -->
+              <rect x="60" y="109" width="164" height="20" rx="6" fill="#0f172a"/>
+              <text x="142" y="122" text-anchor="middle" fill="#86efac" font-size="9" font-weight="700">Потврдете со „Инсталирај“ ✓</text>
+            </svg>
+          </figure>
+        </article>
+
+        <!-- Android Bonus Card: Ready Offline -->
+        <article class="step-card">
+          <div class="step-head">
+            <span class="step-num">✓</span>
+            <div>
+              <h3 class="step-title">Автоматско офлајн преземање</h3>
+              <p class="step-desc">По инсталацијата, апликацијата сама ги зачувува сите закони, <strong>5 PDF правилници</strong> и <strong>309 слики од сообраќајни знаци</strong> во меморијата на телефонот.</p>
+            </div>
+          </div>
+          <figure class="step-figure" aria-label="Илустрација: Подготвено за офлајн користење на Android">
+            <svg viewBox="0 0 260 155" xmlns="http://www.w3.org/2000/svg">
+              <rect x="8" y="6" width="244" height="143" rx="20" fill="#0f172a" stroke="#334155" stroke-width="2"/>
+              <!-- Confirm modal style -->
+              <rect x="26" y="20" width="208" height="114" rx="14" fill="#1e293b" stroke="#334155" stroke-width="1.5"/>
+              <image href="icons/icon-192.png" x="42" y="34" width="44" height="44" preserveAspectRatio="xMidYMid meet"/>
+              <text x="98" y="52" fill="#ffffff" font-size="12" font-weight="800">Прирачник</text>
+              <text x="98" y="68" fill="#86efac" font-size="9.5" font-weight="700">✓ Подготвено без интернет</text>
+              <rect x="42" y="92" width="176" height="28" rx="10" fill="#16a34a"/>
+              <text x="130" y="110" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">Отвори апликација</text>
+            </svg>
+          </figure>
+        </article>
+      </div>
+    </section>
+
+    <!-- FAQ & Useful Tips -->
+    <section class="faq-card">
+      <h2>Корисни совети по инсталација</h2>
+      <ul class="faq-list">
+        <li><strong>Офлајн проверка:</strong> Откако ќе ја отворите инсталираната апликација еднаш со интернет, почекајте неколку секунди да се појави <em>„✓ Сите 309 слики и 5 PDF правилници се зачувани офлајн“</em>. Потоа работи 100% без интернет.</li>
+        <li><strong>Автоматски ажурирања:</strong> Кога ќе излезе нова верзија со изменети закони, доволно е еднаш да ја отворите апликацијата со интернет и таа сама ќе се освежи (тековната верзија се гледа во <strong>За нас</strong>).</li>
+        <li><strong>Лични белешки и потсетници:</strong> Сè што внесувате во <strong>Потсетник и Белешки</strong> се чува исклучиво локално на вашиот телефон.</li>
+      </ul>
+    </section>
+
+    <div class="return-wrap">
+      <a href="index.html#zanas" class="return-btn">← Назад во Прирачник (За нас)</a>
+    </div>
+  </main>
+
+  <script>
+    (function () {
+      var tabs = document.getElementById('platformTabs');
+      var secIos = document.getElementById('secIos');
+      var secAnd = document.getElementById('secAndroid');
+      if (!tabs) return;
+      tabs.addEventListener('click', function (e) {
+        var btn = e.target.closest('[data-filter]');
+        if (!btn) return;
+        var mode = btn.dataset.filter;
+        var allBtns = tabs.querySelectorAll('[data-filter]');
+        for (var i = 0; i < allBtns.length; i++) {
+          var active = allBtns[i] === btn;
+          allBtns[i].classList.toggle('is-active', active);
+          allBtns[i].setAttribute('aria-pressed', String(active));
+        }
+        secIos.hidden = (mode === 'android');
+        secAnd.hidden = (mode === 'ios');
+      });
+    })();
+  </script>
+</body>
+</html>

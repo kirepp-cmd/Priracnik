@@ -5587,6 +5587,31 @@ html[data-home-view="icons"] .module-title {
   overflow: hidden;
 }
 
+.install-subhead {
+  margin: 4px 0 6px;
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: var(--primary);
+}
+
+.install-divider {
+  border: 0;
+  border-top: 1px solid var(--border);
+  margin: 13px 0 11px;
+}
+
+.install-card-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-top: 12px;
+}
+
+.install-guide-btn {
+  text-decoration: none;
+  text-align: center;
+}
+
 /* ---- Modal Form Controls ---- */
 .beleski-form {
   display: flex;

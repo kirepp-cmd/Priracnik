@@ -2,8 +2,8 @@
    Service Worker — 100% Offline Cache-First Strategy
    ========================================================================== */
 
-const APP_CACHE_VERSION = 'v2026-62';
-const APP_BUILD_DATE = '26-Dec-2026';
+const APP_CACHE_VERSION = 'v2026-63';
+const APP_BUILD_DATE = '28-Dec-2026';
 const CACHE_NAME = `potsetnik-mvr-${APP_CACHE_VERSION}`;
 const PDF_CACHE_NAME = 'potsetnik-mvr-pdfs-v2';
 const SIGN_IMG_CACHE = 'potsetnik-mvr-znaci-img-v4';
@@ -11,6 +11,7 @@ const ASSETS = [
   './',
   './index.html',
   './privacy.html',
+  './install-guide.html',
   './styles.css',
   './app.js',
   './beleski.js',
