@@ -53,13 +53,21 @@
     <div id="pageHome" class="app-page is-active" data-page="home">
       <header class="app-header app-header-simple">
         <div class="header-top header-top-flush">
-          <div class="brand">
+          <div class="brand home-brand">
             <div class="brand-badge" aria-hidden="true">
               <img src="icons/icon-192.png" alt="" class="brand-badge-img" width="40" height="40">
             </div>
             <div class="brand-text">
               <h1 class="app-title">Прирачник</h1>
             </div>
+            <button type="button" class="header-install-btn" id="btnHomeInstallPwa" title="Инсталирај апликација" hidden>
+              <svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
+                <polyline points="7 10 12 15 17 10"/>
+                <line x1="12" y1="15" x2="12" y2="3"/>
+              </svg>
+              <span>Инсталирај</span>
+            </button>
           </div>
 
           <div class="header-actions">
@@ -1557,7 +1565,7 @@
             <img src="icons/icon-192.png" alt="" class="about-shield-img" width="68" height="68">
           </div>
           <h2>Прирачник</h2>
-          <p class="about-version" id="aboutVersion">Верзија 2026.7 • v2026-64 (28-Dec-2026) • Локална офлајн PWA апликација</p>
+          <p class="about-version" id="aboutVersion">Верзија 2026.7 • v2026-68 (28-Dec-2026) • Локална офлајн PWA апликација</p>
           <p class="about-lead">
             Мобилната веб апликација е наменета за брза и ефикасна теренска работа на полициските службеници. Истиот овозможува моментално пребарување на најважните прекршоци, глоби и санкции прикажано во евра и приближна денарска вредност. Мерките на забрана и директен увид во оригиналниот текст на законите. Оваа апликација е независен информативен прирачник и не е официјална апликација на МВР или друга државна институција. Апликацијата не користи, не собира и не презема никакви лични податоци од корисниците и работи целосно офлајн на уредот.
           </p>
@@ -2054,6 +2062,32 @@
           <button type="submit" class="btn-secondary">Откажи</button>
         </form>
         <button type="button" class="btn-primary flex-1" id="btnConfirmNewCat">＋ Додај категорија</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- PWA Install Fallback / iOS Safari Guide Modal (<dialog>) -->
+  <dialog id="installHelpDialog" class="sheet-dialog sheet-compact" closedby="any" aria-labelledby="installHelpTitle">
+    <div class="sheet-surface">
+      <div class="sheet-handle-wrap" aria-hidden="true"><div class="sheet-handle"></div></div>
+      <div class="sheet-header">
+        <div>
+          <div class="sheet-law-pill">PWA Инсталација</div>
+          <h2 class="sheet-title" id="installHelpTitle">Инсталирај на уред</h2>
+        </div>
+        <form method="dialog" class="inline-form">
+          <button type="submit" class="icon-btn-sm close-btn" aria-label="Затвори">✕</button>
+        </form>
+      </div>
+      <div class="sheet-body">
+        <p class="install-help-sub" id="installHelpSubtitle">Следете ги чекорите за да ја додадете апликацијата на почетниот екран:</p>
+        <ol class="install-help-steps" id="installHelpSteps"></ol>
+      </div>
+      <div class="sheet-footer">
+        <a href="install-guide.html" class="btn-secondary install-guide-btn">📖 Водич со слики</a>
+        <form method="dialog" class="inline-form flex-1">
+          <button type="submit" class="btn-primary full-width">Во ред</button>
+        </form>
       </div>
     </div>
   </dialog>

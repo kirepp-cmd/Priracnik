@@ -5745,3 +5745,112 @@ html[data-home-view="icons"] .module-title {
   color: var(--text-muted);
   line-height: 1.35;
 }
+
+/* ---- Compact Header PWA Install Pill (next to Прирачник title) ---- */
+[hidden],
+.header-install-btn[hidden] {
+  display: none !important;
+}
+
+.home-brand {
+  gap: 8px;
+}
+
+.home-brand .brand-text {
+  flex-shrink: 0;
+}
+
+.header-install-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+  height: 27px;
+  padding: 0 9px;
+  border-radius: 999px;
+  border: 1px solid rgba(255, 255, 255, 0.34);
+  background: rgba(255, 255, 255, 0.16);
+  color: #ffffff;
+  font-size: 0.72rem;
+  font-weight: 700;
+  line-height: 1;
+  white-space: nowrap;
+  flex-shrink: 0;
+  cursor: pointer;
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  transition: background 0.15s ease, transform 0.12s ease;
+}
+
+.header-install-btn:hover {
+  background: rgba(255, 255, 255, 0.26);
+}
+
+.header-install-btn:active {
+  transform: scale(0.95);
+  background: rgba(255, 255, 255, 0.3);
+}
+
+.header-install-btn svg {
+  flex-shrink: 0;
+}
+
+@media (max-width: 430px) {
+  #pageHome .app-header {
+    padding-left: 10px;
+    padding-right: 10px;
+  }
+  #pageHome .header-top {
+    gap: 6px;
+  }
+  #pageHome .home-brand {
+    gap: 6px;
+  }
+  #pageHome .brand-badge {
+    width: 32px;
+    height: 32px;
+  }
+  #pageHome .app-title {
+    font-size: 0.92rem;
+  }
+  #pageHome .header-actions {
+    gap: 4px;
+  }
+  #pageHome .icon-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 9px;
+  }
+  #pageHome .icon-btn svg {
+    width: 17px;
+    height: 17px;
+  }
+  #pageHome .header-install-btn {
+    height: 25px;
+    padding: 0 7px;
+    font-size: 0.67rem;
+    gap: 3px;
+  }
+  #pageHome .header-install-btn svg {
+    width: 11px;
+    height: 11px;
+  }
+}
+
+.install-help-sub {
+  margin: 0 0 10px;
+  font-size: 0.86rem;
+  color: var(--text-muted);
+  line-height: 1.45;
+}
+
+.install-help-steps {
+  margin: 0;
+  padding-left: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+  font-size: 0.88rem;
+  line-height: 1.48;
+  color: var(--text);
+}
